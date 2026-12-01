@@ -14,7 +14,7 @@
      7. Hero
      8. The hero figure
      9. Changelog — the deep band
-    10. Checklist
+    10. Always more
     11. Program cards
     12. Closing CTA
     13. Reveal and shared keyframes
@@ -535,9 +535,12 @@ a { color: inherit; }
 /* --------------------------------------------------------------------------
    8. THE HERO FIGURE — launch, then every month
    Two tiles: the page as it launched, and under it, narrower and stepped to
-   the right, the work that follows every month. Each tile lifts under the
-   cursor and draws a green rule across its top; the dots on the monthly
-   chips pulse in turn.
+   the right, the work that follows every month.
+   On arrival the page tile rises and draws itself — its lines sweep in, the
+   button pops — then the monthly tile follows and its chips land one by one.
+   After that it keeps living: the tiles drift on offset beats, a sheen runs
+   along the page's lines, and the chips take turns lighting up green, so the
+   month's work never stops moving. Hover still lifts a tile.
    -------------------------------------------------------------------------- */
 .mb {
   display: flex;
@@ -556,22 +559,10 @@ a { color: inherit; }
   box-shadow: 0 .0625rem .1875rem rgba(20, 40, 80, .07), 0 .75rem 1.75rem rgba(20, 40, 80, .10);
   transition: transform .4s var(--ease), box-shadow .4s var(--ease);
 }
-.mb-t::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  inset-inline: 0;
-  block-size: .1875rem;
-  background: var(--green);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .45s var(--ease);
-}
 .mb-t:hover {
   transform: translateY(-.25rem);
   box-shadow: 0 .0625rem .1875rem rgba(20, 40, 80, .08), 0 1.25rem 2.5rem rgba(20, 40, 80, .16);
 }
-.mb-t:hover::before { transform: scaleX(1); }
 
 .mb-label {
   font-size: .6875rem;
@@ -603,7 +594,10 @@ a { color: inherit; }
   margin-top: .5625rem;
   block-size: .375rem;
   border-radius: .1875rem;
-  background: var(--tint-blue);
+  background: var(--tint-blue) linear-gradient(90deg, transparent 0, rgba(255, 255, 255, .9) 50%, transparent 100%) no-repeat;
+  background-size: 40% 100%;
+  background-position: -60% 0;
+  transform-origin: left;
 }
 .mb-page__line--mid { inline-size: 86%; }
 .mb-page__line--short { inline-size: 58%; }
@@ -646,13 +640,58 @@ a { color: inherit; }
   border-radius: 50%;
   background: var(--green);
   box-shadow: inset 0 0 0 .09375rem rgba(255, 255, 255, .9);
-  animation: mb-tick 11s ease-in-out infinite;
 }
-.mb-found__set li:nth-child(2)::before { animation-delay: -7.4s; }
-.mb-found__set li:nth-child(3)::before { animation-delay: -3.7s; }
-@keyframes mb-tick {
-  0%, 74%, 100% { box-shadow: inset 0 0 0 .09375rem rgba(255, 255, 255, .9); }
-  82%, 94% { box-shadow: inset 0 0 0 .28125rem rgba(255, 255, 255, .9); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- arrival ---- */
+  [data-hero-anim="on"] .mb-page { animation: card-rise .7s var(--ease) .2s backwards, mb-float 7s ease-in-out 1s infinite; }
+  [data-hero-anim="on"] .mb-found { animation: card-rise .7s var(--ease) .55s backwards, mb-float 7s ease-in-out -2.5s infinite; }
+
+  [data-hero-anim="on"] .mb-page__url,
+  [data-hero-anim="on"] .mb-page__title { animation: hero-in .6s var(--ease) .45s backwards; }
+  [data-hero-anim="on"] .mb-page__title { animation-delay: .52s; }
+
+  [data-hero-anim="on"] .mb-page__line { animation: mb-draw .7s var(--ease) .62s backwards, mb-sheen 4.2s ease-in-out 1.8s infinite; }
+  [data-hero-anim="on"] .mb-page__line--mid { animation-delay: .72s, 2s; }
+  [data-hero-anim="on"] .mb-page__line--short { animation-delay: .82s, 2.2s; }
+
+  [data-hero-anim="on"] .mb-page__cta { animation: mb-pop .55s var(--ease) 1s backwards; }
+
+  /* the chips land, then take turns lighting up — one every three seconds */
+  [data-hero-anim="on"] .mb-found__set li { animation: mb-pop .5s var(--ease) backwards, mb-chip 9s ease-in-out infinite; }
+  [data-hero-anim="on"] .mb-found__set li::before { animation: mb-dot 9s ease-in-out infinite; }
+  [data-hero-anim="on"] .mb-found__set li:nth-child(1) { animation-delay: .95s, 1.6s; }
+  [data-hero-anim="on"] .mb-found__set li:nth-child(2) { animation-delay: 1.05s, 4.6s; }
+  [data-hero-anim="on"] .mb-found__set li:nth-child(3) { animation-delay: 1.15s, 7.6s; }
+  [data-hero-anim="on"] .mb-found__set li:nth-child(1)::before { animation-delay: 1.6s; }
+  [data-hero-anim="on"] .mb-found__set li:nth-child(2)::before { animation-delay: 4.6s; }
+  [data-hero-anim="on"] .mb-found__set li:nth-child(3)::before { animation-delay: 7.6s; }
+}
+
+/* drift on `translate`, so the hover lift on `transform` still adds to it */
+@keyframes mb-float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -.375rem; }
+}
+@keyframes mb-draw {
+  from { transform: scaleX(0); }
+}
+@keyframes mb-sheen {
+  0%       { background-position: -60% 0; }
+  45%, 100% { background-position: 160% 0; }
+}
+@keyframes mb-pop {
+  from { opacity: 0; transform: scale(.7); }
+}
+@keyframes mb-chip {
+  0%, 100%  { background-color: var(--tint-green); color: var(--green-ink); }
+  6%, 28%   { background-color: var(--green); color: #fff; }
+  34%       { background-color: var(--tint-green); color: var(--green-ink); }
+}
+@keyframes mb-dot {
+  0%, 100%  { background-color: var(--green); transform: scale(1); }
+  6%, 28%   { background-color: #fff; transform: scale(1.25); }
+  34%       { background-color: var(--green); transform: scale(1); }
 }
 
 /* --------------------------------------------------------------------------
@@ -790,64 +829,96 @@ a { color: inherit; }
 }
 
 /* --------------------------------------------------------------------------
-   10. CHECKLIST — There's always more to do
-   An open list on the band, no card: hairline rows, each led by a green tick
-   in a white disc. The ticks pop in one after the other the first time the
-   list is read.
+   10. ALWAYS MORE — There's always more to do
+   No cards: a split, with the heading and the call on the left and the six
+   jobs on the right as a numbered two-column index. Each entry sits under a
+   hairline with a short green rule drawn over its start; the first time the
+   index is read the entries rise in reading order and their rules draw in.
    -------------------------------------------------------------------------- */
-.checks {
-  width: 100%;
-  max-width: 47.5rem;
-  margin-top: .625rem;
+.more-split {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  gap: clamp(2.25rem, 5vw, 5rem);
+  align-items: start;
 }
-.checks li {
+.more-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.125rem;
+}
+.more-head .sec-title { max-width: 12ch; }
+.more-head .lead { max-width: 30ch; }
+.more-head .btn-row { margin-top: .5rem; }
+
+.more-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1.75rem, 3vw, 2.75rem);
+}
+.more-grid li {
   position: relative;
-  padding: 1rem 0 1rem 2.5rem;
-  border-top: 1px solid rgba(20, 60, 102, .12);
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding: 1.375rem 0 1.625rem;
+  border-top: 1px solid rgba(20, 60, 102, .14);
+}
+/* the green rule over the start of each entry */
+.more-grid li::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  inline-size: 2.5rem;
+  block-size: .1875rem;
+  background: var(--green);
+  transform-origin: left;
+  transition: inline-size .45s var(--ease);
+}
+.more-grid li:hover::before { inline-size: 100%; }
+
+.more-n {
+  font-size: .8125rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  font-variant-numeric: tabular-nums;
+  color: var(--green-ink);
+}
+.more-grid p {
   font-size: var(--step-1);
   line-height: 1.6;
   color: var(--muted);
 }
-.checks li:last-child { border-bottom: 1px solid rgba(20, 60, 102, .12); }
-.checks strong { color: var(--navy); font-weight: 700; }
-
-/* the disc */
-.checks li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 1.0625rem;
-  inline-size: 1.5rem;
-  block-size: 1.5rem;
-  border-radius: 50%;
-  background: #fff;
-}
-/* the tick */
-.checks li::after {
-  content: '';
-  position: absolute;
-  left: .5rem;
-  top: 1.5rem;
-  inline-size: .5625rem;
-  block-size: .3125rem;
-  border-left: 2px solid var(--green-ink);
-  border-bottom: 2px solid var(--green-ink);
-  transform: rotate(-45deg);
+.more-grid strong {
+  display: block;
+  margin-bottom: .125rem;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+  color: var(--navy);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-anim="on"] .checks.is-revealed li::before { animation: mark-in .5s var(--ease) backwards; }
-  [data-anim="on"] .checks.is-revealed li:nth-child(1)::before { animation-delay: .15s; }
-  [data-anim="on"] .checks.is-revealed li:nth-child(2)::before { animation-delay: .25s; }
-  [data-anim="on"] .checks.is-revealed li:nth-child(3)::before { animation-delay: .35s; }
-  [data-anim="on"] .checks.is-revealed li:nth-child(4)::before { animation-delay: .45s; }
-  [data-anim="on"] .checks.is-revealed li:nth-child(5)::before { animation-delay: .55s; }
-  [data-anim="on"] .checks.is-revealed li:nth-child(6)::before { animation-delay: .65s; }
+  [data-anim="on"] .more-grid.reveal { opacity: 1; transform: none; }
+  [data-anim="on"] .more-grid li { opacity: 0; }
+  [data-anim="on"] .more-grid.is-revealed li { opacity: 1; animation: card-rise .6s var(--ease) backwards; }
+  [data-anim="on"] .more-grid li::before { transform: scaleX(0); }
+  [data-anim="on"] .more-grid.is-revealed li::before { animation: rule-draw .5s var(--ease) forwards; }
+  [data-anim="on"] .more-grid.is-revealed li:nth-child(1),
+  [data-anim="on"] .more-grid.is-revealed li:nth-child(1)::before { animation-delay: .05s; }
+  [data-anim="on"] .more-grid.is-revealed li:nth-child(2),
+  [data-anim="on"] .more-grid.is-revealed li:nth-child(2)::before { animation-delay: .15s; }
+  [data-anim="on"] .more-grid.is-revealed li:nth-child(3),
+  [data-anim="on"] .more-grid.is-revealed li:nth-child(3)::before { animation-delay: .25s; }
+  [data-anim="on"] .more-grid.is-revealed li:nth-child(4),
+  [data-anim="on"] .more-grid.is-revealed li:nth-child(4)::before { animation-delay: .35s; }
+  [data-anim="on"] .more-grid.is-revealed li:nth-child(5),
+  [data-anim="on"] .more-grid.is-revealed li:nth-child(5)::before { animation-delay: .45s; }
+  [data-anim="on"] .more-grid.is-revealed li:nth-child(6),
+  [data-anim="on"] .more-grid.is-revealed li:nth-child(6)::before { animation-delay: .55s; }
 }
-
-/* the button with a line of copy beside it */
-.cta-line { align-items: center; gap: .75rem 1.25rem; }
-.cta-note { font-size: var(--step-0); line-height: 1.5; color: var(--muted); }
 
 /* --------------------------------------------------------------------------
    11. PROGRAM CARDS — Two ways to use your hours
@@ -1040,6 +1111,9 @@ a { color: inherit; }
   .mb { margin-inline: 0; }
 
   .nf-split { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .more-split { grid-template-columns: minmax(0, 1fr); }
+  .more-head .sec-title,
+  .more-head .lead { max-width: none; }
   .ticker-view { height: 18rem; }
 
   .plans { grid-template-columns: minmax(0, 1fr); }
@@ -1051,8 +1125,9 @@ a { color: inherit; }
   .btn-row .btn { flex: 1 1 100%; }
 }
 
-/* ≤ 560 — the closing line may wrap */
+/* ≤ 560 — the index drops to one column; the closing line may wrap */
 @media (max-width: 560px) {
+  .more-grid { grid-template-columns: minmax(0, 1fr); }
   .final .sec-title {
     white-space: normal;
     font-size: var(--step-3);
@@ -1104,6 +1179,7 @@ a { color: inherit; }
   /* the lifts under the cursor are dropped */
   .mb-t:hover,
   .plan:hover { transform: none; }
+  .more-grid li:hover::before { inline-size: 2.5rem; }
 }
 
 /* --------------------------------------------------------------------------

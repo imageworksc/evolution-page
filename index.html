@@ -105,112 +105,26 @@
         <p class="hero-note">Monthly plans from 5 to 20 hours. Unused hours bank and roll forward.</p>
       </div>
 
-      <!-- The calendar: twelve months, one core page reviewed and improved in
-           each. The header names the month in hand and the page it is spent
-           on; the ring fills as the year is worked through. The script checks
-           the months off one after another and holds the run while the
-           pointer is on the card; the markup ships with January done and
-           February in hand so the figure reads without it. -->
-      <div class="cal-wrap">
-        <div class="cal" data-calendar data-done="1" aria-hidden="true">
-          <div class="cal-head">
-            <div class="cal-head__l">
-              <span class="cal-eyebrow"><i class="cal-live"></i>Evolution calendar</span>
-              <span class="cal-now"><b data-now-month>February</b><span data-now-page>Services page</span></span>
-            </div>
-            <div class="cal-ring">
-              <svg viewBox="0 0 48 48"><circle class="cal-ring__t" cx="24" cy="24" r="20"/><circle class="cal-ring__v" cx="24" cy="24" r="20"/></svg>
-              <span class="cal-ring__n"><b data-count>1</b>/12</span>
-            </div>
-          </div>
-          <div class="cal-grid">
-            <div class="cal-m is-done" data-month="January" data-page="Home page">
-              <span class="cal-m__l">Jan</span>
-              <span class="cal-m__pg">Home</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m is-now" data-month="February" data-page="Services page">
-              <span class="cal-m__l">Feb</span>
-              <span class="cal-m__pg">Services</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="March" data-page="About page">
-              <span class="cal-m__l">Mar</span>
-              <span class="cal-m__pg">About</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="April" data-page="Contact page">
-              <span class="cal-m__l">Apr</span>
-              <span class="cal-m__pg">Contact</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="May" data-page="Pricing page">
-              <span class="cal-m__l">May</span>
-              <span class="cal-m__pg">Pricing</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="June" data-page="Case studies">
-              <span class="cal-m__l">Jun</span>
-              <span class="cal-m__pg">Case studies</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="July" data-page="Team page">
-              <span class="cal-m__l">Jul</span>
-              <span class="cal-m__pg">Team</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="August" data-page="Blog hub">
-              <span class="cal-m__l">Aug</span>
-              <span class="cal-m__pg">Blog</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="September" data-page="FAQ page">
-              <span class="cal-m__l">Sep</span>
-              <span class="cal-m__pg">FAQ</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="October" data-page="Careers page">
-              <span class="cal-m__l">Oct</span>
-              <span class="cal-m__pg">Careers</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="November" data-page="Locations page">
-              <span class="cal-m__l">Nov</span>
-              <span class="cal-m__pg">Locations</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="December" data-page="Campaign landing page">
-              <span class="cal-m__l">Dec</span>
-              <span class="cal-m__pg">Landing page</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-          </div>
+      <!-- Launch, then every month after it: the page as it went live, and the
+           work that keeps it moving. -->
+      <div class="mb" aria-hidden="true">
+        <div class="mb-t mb-page">
+          <p class="mb-label">Launched</p>
+          <span class="mb-page__url">yourbusiness.com</span>
+          <span class="mb-page__title">Live, polished, and working for you</span>
+          <span class="mb-page__line"></span>
+          <span class="mb-page__line mb-page__line--mid"></span>
+          <span class="mb-page__line mb-page__line--short"></span>
+          <span class="mb-page__cta">Day one</span>
         </div>
-        <p class="cal-cap"><strong>One core page a month,</strong> reviewed, improved, and checked off. Twelve by year's end.</p>
+        <div class="mb-t mb-found">
+          <p class="mb-label">Then, every month</p>
+          <ul class="mb-found__set">
+            <li>New pages</li>
+            <li>Fresh content</li>
+            <li>Improvements</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>

@@ -4,334 +4,376 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Website Support &amp; Evolution | ImageWorks Creative</title>
-<meta name="description" content="Dedicated team time every month for website updates, fixes and optimization, plus one core page reviewed and improved every month. Plans from 5 to 20 hours.">
-<meta name="theme-color" content="#143c66">
-<link rel="canonical" href="https://www.imageworkscreative.com/website-support-evolution/">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="ImageWorks Creative">
-<meta property="og:title" content="Website Support &amp; Evolution | ImageWorks Creative">
-<meta property="og:description" content="Dedicated team time every month for website updates, fixes and optimization, plus one core page reviewed and improved every month. Plans from 5 to 20 hours.">
-<meta property="og:url" content="https://www.imageworkscreative.com/website-support-evolution/">
-<meta property="og:image" content="https://www.imageworkscreative.com/assets/og/website-support-evolution.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Website Support &amp; Evolution | ImageWorks Creative">
-<meta name="twitter:description" content="Dedicated team time every month for website updates, fixes and optimization, plus one core page reviewed and improved every month. Plans from 5 to 20 hours.">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://www.imageworkscreative.com/#organization",
-      "name": "ImageWorks Creative",
-      "url": "https://www.imageworkscreative.com/",
-      "foundingDate": "1997",
-      "description": "Award-winning creative agency designing and building custom websites for B2B firms, government contractors, professional services, and local businesses."
-    },
-    {
-      "@type": "Service",
-      "name": "Website Support & Evolution",
-      "serviceType": "Website Support and Optimization",
-      "provider": { "@id": "https://www.imageworkscreative.com/#organization" },
-      "areaServed": { "@type": "Country", "name": "United States" },
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "Small and midsize businesses with an active website"
-      },
-      "description": "Monthly plans of 5 to 20 hours of dedicated team time for website updates, fixes, optimization and functionality, plus at least one core page reviewed and improved every month. Unused hours bank and roll forward.",
-      "url": "https://www.imageworkscreative.com/website-support-evolution/"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.imageworkscreative.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Website Support & Evolution", "item": "https://www.imageworkscreative.com/website-support-evolution/" }
-      ]
-    }
-  ]
+<meta name="description" content="Your website is never really done. Dedicated monthly hours to keep it updated, add new pages and content, and continually improve the pages that matter most.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   ImageWorks Creative: Website Content Writing Services
+   Built on the Website Maintenance Plans page system (tokens, bands, buttons,
+   cards, FAQ). Single light theme. Body copy held at 18px minimum.
+   ========================================================================== */
+:root{
+  color-scheme:light;
+  --navy:#143c66; --navy-deep:#0a2c4d; --blue:#1266b5; --green:#80c34a; --green-ink:#5c9a2e;
+  --ink:#1f2b3e; --muted:#44566e; --faint:#7d8ea1;
+  --white:#fff;
+  --band-tint:#e8f2fd;          /* brand blue tint in place of the grey #f2f5f9 */
+  --tint-green:#e8f5d6;
+  --card-top:#fff; --card-bottom:#fcfdff;
+  --border:#e3eaf3; --border-hover:#c3d6ea; --chip-green:#eaf6dd;
+  --cta-band:linear-gradient(135deg,#1266b5,#0a2c4d);
+  --r:2px;
+  --shadow-card:0 1px 3px rgba(20,40,80,.08),0 14px 34px rgba(20,40,80,.1);
+  --shadow-flat:0 1px 3px rgba(20,40,80,.07);
+  --shadow-lift:0 4px 12px rgba(20,40,80,.18);
+  --ring:0 0 0 3px rgba(128,195,74,.5),0 0 0 1px rgba(20,60,102,.55);
+  --shell:1180px; --gutter:clamp(22px,4vw,40px); --band-y:clamp(64px,8vw,108px); --measure:66ch;
+  --step-3:clamp(26px,3vw,38px);
+  --ease:cubic-bezier(.16,.84,.44,1);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-</script>
+*,*::before,*::after{box-sizing:inherit;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:18px;font-weight:400;line-height:1.7;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:clip;}
+h1,h2,h3{margin:0;color:var(--navy);font-weight:800;line-height:1.2;letter-spacing:-.018em;text-wrap:balance;}
+h2{font-size:var(--step-3);letter-spacing:-.5px;}
+h3{font-size:20px;line-height:1.3;}
+p{margin:0;text-wrap:pretty;}
+ul,ol{margin:0;padding:0;list-style:none;}
+a{color:inherit;}
+::selection{background:rgba(128,195,74,.28);}
+:where(a,button,summary):focus-visible{outline:none;box-shadow:var(--ring);border-radius:var(--r);}
 
-<!-- The stylesheet first; the font is preloaded so the headline paints in the
-     right face; the script runs in the head on purpose — see app.js. -->
-<link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<script src="app.js"></script>
+.wrap{width:100%;max-width:var(--shell);margin-inline:auto;padding-inline:var(--gutter);}
+.band{padding-block:var(--band-y);background:var(--white);}
+.band--tint{background:var(--band-tint);}
+.lead{margin-top:16px;font-size:18px;line-height:1.7;color:var(--muted);max-width:var(--measure);}
+.lead + .lead{margin-top:12px;}
+.lead strong{color:var(--navy);font-weight:700;}
+.sec-head{max-width:820px;}
+.sec-head h2{line-height:1.22;}
+.sec-head h2 + .lead{margin-top:24px;}
+.h-green{color:var(--green-ink);}
+.sec-head--center{text-align:center;margin-inline:auto;}
+
+/* ---- buttons and links ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;height:54px;padding-inline:26px;border-radius:var(--r);border:1.5px solid transparent;font:inherit;font-size:16px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s ease,border-color .25s ease,color .25s ease;}
+.btn:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);}
+.btn:active{transform:translateY(-1px);}
+.btn svg{flex:none;transition:transform .25s var(--ease);}
+.btn:hover svg{transform:translateX(4px);}
+.btn--solid{background:var(--green);border-color:var(--green);color:#fff;}
+.btn--quiet{background:transparent;border-color:var(--border);color:var(--navy);font-weight:600;}
+.btn--quiet:hover{border-color:var(--border-hover);}
+.band--tint .btn--quiet{background:#fff;border-color:var(--border-hover);}
+.btn-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;}
+.iw-link{position:relative;display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-weight:700;text-decoration:none;}
+.iw-link::after{content:'';position:absolute;left:0;right:0;bottom:8px;height:1.5px;background:currentColor;transform:scaleX(.35);transform-origin:left;transition:transform .3s var(--ease);}
+.iw-link:hover::after{transform:scaleX(1);}
+
+/* ---- hero: light ground with drifting brand washes ---- */
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:min(70vh,560px);padding-block:clamp(56px,6vw,84px);background:linear-gradient(180deg,var(--white) 0%,var(--white) 56%,var(--band-tint) 100%);}
+.hero-wash{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;mask-image:linear-gradient(180deg,#000 0,#000 52%,transparent 88%);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 52%,transparent 88%);}
+.hero-wash span{position:absolute;left:50%;will-change:transform;}
+.hero-wash__g{inline-size:1015px;block-size:830px;margin-left:-987px;top:-315px;background:radial-gradient(closest-side ellipse at center,rgba(128,195,74,.24),rgba(128,195,74,0) 100%);animation:washG 71s linear infinite;}
+.hero-wash__b{inline-size:1090px;block-size:910px;margin-left:-75px;top:-295px;background:radial-gradient(closest-side ellipse at center,rgba(18,102,181,.21),rgba(18,102,181,0) 100%);animation:washB 97s linear infinite;}
+.hero-wash__s{inline-size:1170px;block-size:860px;margin-left:-545px;top:200px;background:radial-gradient(closest-side ellipse at center,rgba(46,140,214,.21),rgba(46,140,214,0) 100%);animation:washS 127s linear infinite;}
+@keyframes washG{0%,100%{transform:translate3d(0,0,0);}25%{transform:translate3d(0,22%,0);}50%{transform:translate3d(0,6%,0);}75%{transform:translate3d(0,-14%,0);}}
+@keyframes washB{0%,100%{transform:translate3d(0,0,0);}25%{transform:translate3d(0,26%,0);}50%{transform:translate3d(0,-8%,0);}75%{transform:translate3d(0,-24%,0);}}
+@keyframes washS{0%,100%{transform:translate3d(0,0,0);}25%{transform:translate3d(0,-18%,0);}50%{transform:translate3d(0,10%,0);}75%{transform:translate3d(0,20%,0);}}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(36px,4.6vw,56px);align-items:center;}
+.hero-main{display:flex;flex-direction:column;align-items:flex-start;gap:22px;}
+.hero h1{font-size:clamp(34px,4.6vw,52px);line-height:1.12;letter-spacing:-.8px;max-width:16ch;}
+.hero p.body{font-size:19px;line-height:1.7;font-weight:500;max-width:52ch;color:var(--muted);}
+.hero .btn-row{margin-top:6px;}
+.hero-note{font-size:16px;line-height:1.6;color:var(--muted);max-width:46ch;}
+.hero .cta-pair{margin-top:6px;}
+.cta-pair{display:flex;flex-direction:column;align-items:flex-start;gap:22px;}
+.sample-cta{display:flex;flex-direction:column;gap:4px;max-width:40ch;color:var(--navy);text-decoration:none;border-radius:var(--r);}
+.sample-cta__title{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:800;line-height:1.3;transition:color .2s var(--ease);}
+.sample-cta__title svg{flex:none;color:var(--green-ink);transition:transform .25s var(--ease);}
+.sample-cta__note{font-size:16px;line-height:1.5;color:var(--muted);}
+.sample-cta:hover .sample-cta__title{color:var(--blue);}
+.sample-cta:hover .sample-cta__t{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;}
+.sample-cta:hover .sample-cta__title svg{transform:translateX(4px);}
+@media (max-width:600px){.cta-pair{align-items:stretch;}.sample-cta{max-width:none;}}
+
+/* hero graphic: two tiles, the second narrower and stepped right */
+.mb{display:flex;flex-direction:column;gap:14px;width:100%;max-width:400px;margin-inline:auto;}
+.mb-t{position:relative;overflow:hidden;padding:16px 18px;border-radius:var(--r);background:linear-gradient(180deg,var(--card-top),var(--card-bottom));box-shadow:0 1px 3px rgba(20,40,80,.07),0 12px 28px rgba(20,40,80,.10);transition:transform .4s var(--ease),box-shadow .4s var(--ease);}
+.mb-t::before{content:'';position:absolute;top:0;inset-inline:0;block-size:3px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease);}
+.mb-t:hover{transform:translateY(-4px);box-shadow:0 1px 3px rgba(20,40,80,.08),0 20px 40px rgba(20,40,80,.16);}
+.mb-t:hover::before{transform:scaleX(1);}
+.mb-label{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);}
+.mb-page__url{display:block;margin-top:12px;font-size:12px;font-weight:600;color:var(--green-ink);}
+.mb-page__title{display:block;margin-top:6px;font-size:17px;font-weight:800;color:var(--navy);line-height:1.25;letter-spacing:-.01em;}
+.mb-page__line{display:block;margin-top:9px;block-size:6px;border-radius:3px;background:var(--band-tint);}
+.mb-page__line--mid{inline-size:86%;}
+.mb-page__line--short{inline-size:58%;}
+.mb-page__cta{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:var(--r);background:var(--green);color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em;}
+.mb-found{width:84%;margin-left:auto;}
+.mb-found__set{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;}
+.mb-found__set li{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:var(--r);background:var(--tint-green);font-size:12px;font-weight:700;color:var(--green-ink);white-space:nowrap;}
+.mb-found__set li::before{content:'';inline-size:9px;block-size:9px;border-radius:50%;background:var(--green);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9);animation:mbTick 11s ease-in-out infinite;}
+.mb-found__set li:nth-child(2)::before{animation-delay:-7.4s;}
+.mb-found__set li:nth-child(3)::before{animation-delay:-3.7s;}
+@keyframes mbTick{0%,74%,100%{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9);}82%,94%{box-shadow:inset 0 0 0 4.5px rgba(255,255,255,.9);}}
+
+/* ---- checked list: the brand's 22px tinted chip ---- */
+.checks{margin-top:28px;max-width:760px;}
+.checks li{position:relative;padding:16px 0 16px 40px;border-top:1px solid rgba(20,60,102,.12);font-size:18px;line-height:1.6;color:var(--ink);}
+.checks li:last-child{border-bottom:1px solid rgba(20,60,102,.12);}
+.checks li::before{content:'';position:absolute;left:0;top:17px;inline-size:24px;block-size:24px;border-radius:50%;background:var(--chip-green);}
+.band--tint .checks li::before{background:#fff;}
+.checks li::after{content:'';position:absolute;left:8px;top:24px;width:9px;height:5px;border-left:2px solid var(--green-ink);border-bottom:2px solid var(--green-ink);transform:rotate(-45deg);}
+
+/* ---- problem list: hairline rows, a navy tick instead of a check ---- */
+.flags{margin-top:28px;max-width:760px;}
+.flags li{position:relative;padding:16px 0 16px 40px;border-top:1px solid rgba(20,60,102,.12);font-size:18px;line-height:1.6;color:var(--ink);}
+.flags li:last-child{border-bottom:1px solid rgba(20,60,102,.12);}
+.flags li::before{content:'';position:absolute;left:0;top:17px;inline-size:24px;block-size:24px;border-radius:50%;background:#fff;}
+.flags li::after{content:'\00D7';position:absolute;left:0;top:17px;inline-size:24px;block-size:24px;line-height:23px;text-align:center;font-size:18px;font-weight:700;color:var(--navy);}
+
+/* ---- offer rows ---- */
+.offer-rows{margin-top:clamp(32px,4vw,44px);max-width:860px;}
+.offer-row{padding:24px 0;border-top:1px solid var(--border);}
+.offer-row p{margin-top:8px;font-size:18px;line-height:1.7;color:var(--muted);max-width:68ch;}
+.offer-feature{margin-top:8px;max-width:860px;padding:clamp(24px,2.6vw,30px);border-top:3px solid var(--green);border-radius:var(--r);background:linear-gradient(180deg,var(--card-top),var(--card-bottom));box-shadow:var(--shadow-card);transition:transform .45s var(--ease),box-shadow .45s var(--ease);}
+.offer-feature:hover{transform:translateY(-4px);box-shadow:0 1px 3px rgba(20,40,80,.12),0 22px 48px rgba(20,40,80,.16);}
+.offer-feature p{margin-top:8px;font-size:18px;line-height:1.7;color:var(--muted);max-width:68ch;}
+.offers{margin-top:clamp(32px,4vw,44px);max-width:860px;display:grid;gap:16px;}
+.offer{padding:24px 28px 26px;border:1px solid var(--border);border-top:3px solid var(--green);border-radius:var(--r);background:linear-gradient(180deg,var(--card-top),var(--card-bottom));box-shadow:var(--shadow-card);transition:transform .45s var(--ease),box-shadow .45s var(--ease);}
+.offer:hover{transform:translateY(-4px);box-shadow:0 1px 3px rgba(20,40,80,.12),0 22px 48px rgba(20,40,80,.16);}
+.offer h3{font-size:21px;letter-spacing:-.01em;}
+.offer p{margin-top:8px;font-size:18px;line-height:1.7;color:var(--muted);max-width:68ch;}
+@media (max-width:600px){.offer{padding:20px 20px 22px;}}
+.offer-more{margin-top:clamp(32px,4vw,44px);}
+.band-cta{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;max-width:860px;}
+.band-cta__text{font-size:18px;font-weight:700;color:var(--navy);line-height:1.5;}
+.band-cta__note{font-size:16px;color:var(--muted);line-height:1.5;}
+.in-link{color:var(--blue);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;transition:color .2s var(--ease);}
+.in-link:hover{color:var(--navy);text-decoration-color:var(--green);}
+.in-link--tel{color:var(--navy);font-weight:800;white-space:nowrap;}
+.faq-more{margin:32px auto 0;max-width:860px;text-align:center;font-size:18px;line-height:1.6;color:var(--ink);}
+@media (max-width:600px){.band-cta{flex-direction:column;align-items:flex-start;}.band-cta .btn{width:100%;}}
+.offer-more p{font-size:18px;font-weight:700;color:var(--navy);}
+.offer-more ul{margin-top:4px;display:flex;flex-wrap:wrap;gap:0 28px;}
+
+/* ---- the quote card ---- */
+.feat-quote{margin-top:32px;max-width:760px;padding:22px 26px;border-left:3px solid var(--green);border-radius:0 var(--r) var(--r) 0;background:linear-gradient(180deg,var(--card-top),var(--card-bottom));box-shadow:var(--shadow-flat);font-size:19px;font-weight:700;line-height:1.55;color:var(--navy);}
+
+/* ---- process ---- */
+.steps{margin-top:clamp(36px,4vw,50px);max-width:860px;}
+.step{position:relative;padding:0 0 30px 44px;}
+.step::before{content:'';position:absolute;left:8px;top:14px;bottom:-14px;width:2px;background:var(--border);}
+.step::after{content:'';position:absolute;left:1px;top:6px;inline-size:16px;block-size:16px;border-radius:var(--r);background:#fff;box-shadow:inset 0 0 0 2px var(--blue);}
+.step:last-child{padding-bottom:0;}
+.step:last-child::before{display:none;}
+.step:last-child::after{background:var(--green);box-shadow:inset 0 0 0 2px var(--green);}
+.step p{margin-top:8px;font-size:18px;line-height:1.7;color:var(--muted);max-width:68ch;}
+.step p + p{margin-top:10px;}
+.note{margin-top:36px;max-width:760px;padding-top:24px;border-top:2px solid var(--navy);font-size:20px;font-weight:800;line-height:1.45;color:var(--navy);letter-spacing:-.01em;}
+.process-cta{margin-top:28px;}
+
+/* ---- pillars: stacked, the current one lifted ---- */
+.pillars{margin-top:clamp(32px,4vw,44px);max-width:860px;display:grid;gap:14px;}
+.pillar{display:block;padding:24px 28px;border-top:3px solid var(--blue);border-radius:var(--r);background:linear-gradient(180deg,var(--card-top),var(--card-bottom));box-shadow:var(--shadow-flat);text-decoration:none;color:inherit;transition:transform .4s var(--ease),box-shadow .4s var(--ease);}
+a.pillar:hover{transform:translateY(-4px);box-shadow:var(--shadow-card);}
+.pillar__tag{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);}
+.pillar__name{display:block;margin-top:6px;font-size:21px;font-weight:800;color:var(--navy);line-height:1.3;letter-spacing:-.01em;}
+.pillar__desc{display:block;margin-top:8px;font-size:18px;line-height:1.7;color:var(--muted);max-width:68ch;}
+.pillar__more{position:relative;display:inline-block;margin-top:10px;font-size:16px;font-weight:700;color:var(--blue);}
+.pillar__more::after{content:'';position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:currentColor;transform:scaleX(.35);transform-origin:left;transition:transform .3s var(--ease);}
+a.pillar:hover .pillar__more::after{transform:scaleX(1);}
+.pillar--here{border-top-color:var(--green);background:var(--tint-green);box-shadow:var(--shadow-card);padding-block:30px;}
+.pillar--here .pillar__tag{color:var(--green-ink);}
+.pillar__here{display:inline-block;margin-top:12px;padding:4px 10px;border-radius:var(--r);background:#fff;color:var(--green-ink);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;}
+
+/* ---- experience ---- */
+.exp-copy{margin-top:16px;}
+.stats{margin-top:clamp(36px,4vw,48px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--navy);}
+.stat{padding:22px 24px 4px;border-left:1px solid var(--border);}
+.stat:first-child{padding-left:0;border-left:0;}
+.stat__big{display:block;font-size:clamp(22px,2.2vw,28px);font-weight:800;color:var(--navy);line-height:1.2;letter-spacing:-.02em;}
+.stat__small{display:block;margin-top:6px;font-size:16px;line-height:1.5;color:var(--muted);}
+
+/* ---- FAQ: closed rows are hairlines, the open one lifts into a card ---- */
+.faq{width:100%;max-width:860px;margin:clamp(36px,4vw,50px) auto 0;}
+.faq details{border-top:1px solid rgba(20,60,102,.14);border-radius:var(--r);transition:background .3s var(--ease),box-shadow .3s var(--ease),border-color .2s var(--ease);}
+.faq details:last-of-type{border-bottom:1px solid rgba(20,60,102,.14);}
+.faq details:has(+ .faq-group){border-bottom:1px solid rgba(20,60,102,.14);}
+.faq-group{margin:48px 0 14px;font-size:24px;font-weight:800;color:var(--navy);letter-spacing:-.015em;line-height:1.25;}
+.faq-group:first-child{margin-top:0;}
+.faq details[open]{background:linear-gradient(180deg,var(--card-top),var(--card-bottom));box-shadow:var(--shadow-card);border-top-color:transparent;}
+.faq details[open] + details{border-top-color:transparent;}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:24px;list-style:none;cursor:pointer;min-height:64px;padding:18px 8px;font-size:18px;font-weight:700;color:var(--navy);line-height:1.4;transition:color .2s var(--ease),padding .3s var(--ease);}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary:hover{color:var(--blue);}
+.faq details[open] summary{padding-inline:26px;color:var(--blue);}
+.faq .fx{flex:none;display:grid;place-items:center;inline-size:34px;block-size:34px;border:1.5px solid rgba(20,60,102,.2);border-radius:50%;color:var(--green-ink);background:#fff;transition:transform .35s var(--ease),background-color .25s var(--ease),border-color .25s var(--ease);}
+.faq summary:hover .fx{border-color:var(--green);background:var(--tint-green);}
+.faq details[open] .fx{transform:rotate(45deg);background:var(--green);border-color:var(--green);color:#143c1f;}
+.faq .faq-body{padding:0 26px 26px;}
+.faq .faq-body p{font-size:18px;line-height:1.75;color:var(--muted);max-width:68ch;}
+.faq details[open] .faq-body{animation:faqIn .42s var(--ease) both;}
+@keyframes faqIn{from{opacity:0;transform:translateY(-7px);}}
+
+/* ---- closing band ---- */
+.band--cta{position:relative;overflow:hidden;padding-block:clamp(72px,8vw,112px);background:var(--cta-band);color:#fff;text-align:center;}
+.band--cta::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;}
+.band--cta > *{position:relative;}
+.band--cta h2{color:#fff;max-width:22ch;margin-inline:auto;}
+.close-inner{display:flex;flex-direction:column;align-items:center;gap:18px;}
+.close-inner p{font-size:18px;line-height:1.7;color:rgba(226,238,252,.86);max-width:60ch;}
+.close-inner .btn-row{margin-top:10px;justify-content:center;}
+.band--cta .btn--solid{height:58px;padding-inline:36px;}
+.band--cta .iw-link{color:#fff;}
+
+
+@media (max-width:960px){
+  .hero-inner{grid-template-columns:1fr;gap:44px;}
+  .mb{max-width:380px;margin-inline:0;}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .stat:nth-child(3){padding-left:0;border-left:0;}
+}
+@media (max-width:600px){
+  .btn{width:100%;height:auto;min-height:54px;padding-block:14px;white-space:normal;text-align:center;}
+  .hero .btn-row{width:100%;}
+  .stats{grid-template-columns:1fr;}
+  .stat,.stat:nth-child(3){padding:18px 0 4px;border-left:0;border-top:1px solid var(--border);}
+  .stat:first-child{border-top:0;}
+  .faq summary{padding:18px 4px;font-size:17px;}
+  .faq details[open] summary{padding-inline:18px;}
+  .faq .faq-body{padding:0 18px 22px;}
+  .pillar{padding:22px 20px;}
+  .offer-more ul{flex-direction:column;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;}
+}
+</style><style>
+.hero-deck{margin-top:-4px;font-size:clamp(18px,1vw+14px,22px);font-weight:700;line-height:1.35;color:var(--green-ink);max-width:28ch;}
+.offer-min{margin-top:14px;font-size:14px;font-weight:600;color:var(--muted);}
+</style>
 </head>
 <body>
 
-<!-- Every icon on the page, drawn once and referenced by id. -->
-<svg class="icon-sprite" aria-hidden="true" focusable="false">
-  <defs>
-    <symbol id="i-arrow" viewBox="0 0 24 24">
-      <line x1="5" y1="12" x2="19" y2="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-      <polyline points="12 5 19 12 12 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <!-- One mark per program, drawn to the same recipe: a 24 box, 1.7 stroke,
-         round joins, nothing filled. -->
-    <symbol id="i-support" viewBox="0 0 24 24">
-      <path d="M4 7h16M4 12h16M4 17h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-      <polyline points="16.6 14.4 19.2 17 16.6 19.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="i-evolve" viewBox="0 0 24 24">
-      <polyline points="3.5 17.5 9.5 11.5 13.5 15.5 20.5 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-      <polyline points="15.5 8 20.5 8 20.5 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="i-heat" viewBox="0 0 24 24">
-      <path d="M12 3s5 4 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .5 1.5 1 2 1.5 2 0-3 1.5-6 1.5-6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-  </defs>
-</svg>
+<main id="top">
 
-<main id="main">
-
-  <!-- 1 · HERO -------------------------------------------------------------- -->
-  <section class="hero" aria-labelledby="hero-title" data-hero>
-    <div class="hero-wash" aria-hidden="true">
-      <span class="hero-wash__g"></span>
-      <span class="hero-wash__b"></span>
-      <span class="hero-wash__s"></span>
-    </div>
-    <div class="wrap hero-inner cw-hero">
-      <div class="hero-main">
-        <h1 id="hero-title">Website Support <span class="accent">&amp; Evolution</span></h1>
-        <p class="hero-deck">Everything your website needs — plus a plan to keep making it better.</p>
-        <p class="hero-sub">Our Website Support &amp; Evolution plans give you dedicated team time every month to handle the ongoing needs of your website while continually improving its performance, visibility, and effectiveness.</p>
-        <div class="btn-row">
-          <a class="btn btn--solid" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call to Discuss<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-wash" aria-hidden="true"><span class="hero-wash__g"></span><span class="hero-wash__b"></span><span class="hero-wash__s"></span></div>
+  <div class="wrap hero-inner">
+    <div class="hero-main">
+      <h1 id="h1">Website Support <span class="h-green">&amp; Evolution</span></h1>
+      <p class="hero-deck">A better website. Every month.</p>
+      <p class="body">Everything your website needs — plus a plan to keep making it better. Ongoing team support, while we continually improve your site's design, performance, search visibility, and conversions.</p>
+      <div class="cta-pair">
+        <a class="btn btn--solid" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call to Discuss
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
         <p class="hero-note">Monthly plans from 5 to 20 hours. Unused hours bank and roll forward.</p>
       </div>
+    </div>
 
-      <!-- The calendar: twelve months, one core page reviewed and improved in
-           each. The header names the month in hand and the page it is spent
-           on; the ring fills as the year is worked through. The script checks
-           the months off one after another and holds the run while the
-           pointer is on the card; the markup ships with January done and
-           February in hand so the figure reads without it. -->
-      <div class="cal-wrap">
-        <div class="cal" data-calendar data-done="1" aria-hidden="true">
-          <div class="cal-head">
-            <div class="cal-head__l">
-              <span class="cal-eyebrow"><i class="cal-live"></i>Evolution calendar</span>
-              <span class="cal-now"><b data-now-month>February</b><span data-now-page>Services page</span></span>
-            </div>
-            <div class="cal-ring">
-              <svg viewBox="0 0 48 48"><circle class="cal-ring__t" cx="24" cy="24" r="20"/><circle class="cal-ring__v" cx="24" cy="24" r="20"/></svg>
-              <span class="cal-ring__n"><b data-count>1</b>/12</span>
-            </div>
-          </div>
-          <div class="cal-grid">
-            <div class="cal-m is-done" data-month="January" data-page="Home page">
-              <span class="cal-m__l">Jan</span>
-              <span class="cal-m__pg">Home</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m is-now" data-month="February" data-page="Services page">
-              <span class="cal-m__l">Feb</span>
-              <span class="cal-m__pg">Services</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="March" data-page="About page">
-              <span class="cal-m__l">Mar</span>
-              <span class="cal-m__pg">About</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="April" data-page="Contact page">
-              <span class="cal-m__l">Apr</span>
-              <span class="cal-m__pg">Contact</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="May" data-page="Pricing page">
-              <span class="cal-m__l">May</span>
-              <span class="cal-m__pg">Pricing</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="June" data-page="Case studies">
-              <span class="cal-m__l">Jun</span>
-              <span class="cal-m__pg">Case studies</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="July" data-page="Team page">
-              <span class="cal-m__l">Jul</span>
-              <span class="cal-m__pg">Team</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="August" data-page="Blog hub">
-              <span class="cal-m__l">Aug</span>
-              <span class="cal-m__pg">Blog</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="September" data-page="FAQ page">
-              <span class="cal-m__l">Sep</span>
-              <span class="cal-m__pg">FAQ</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="October" data-page="Careers page">
-              <span class="cal-m__l">Oct</span>
-              <span class="cal-m__pg">Careers</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="November" data-page="Locations page">
-              <span class="cal-m__l">Nov</span>
-              <span class="cal-m__pg">Locations</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-            <div class="cal-m" data-month="December" data-page="Campaign landing page">
-              <span class="cal-m__l">Dec</span>
-              <span class="cal-m__pg">Landing page</span>
-              <span class="cal-m__days"></span>
-              <span class="cal-m__ck"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-9.5"/></svg></span>
-              <span class="cal-m__dot"></span>
-            </div>
-          </div>
-        </div>
-        <p class="cal-cap"><strong>One core page a month,</strong> reviewed, improved, and checked off. Twelve by year's end.</p>
+    <div class="mb" aria-hidden="true">
+      <div class="mb-t mb-page">
+        <p class="mb-label">Launched</p>
+        <span class="mb-page__url">yourbusiness.com</span>
+        <span class="mb-page__title">Live, polished, and working for you</span>
+        <span class="mb-page__line"></span>
+        <span class="mb-page__line mb-page__line--mid"></span>
+        <span class="mb-page__line mb-page__line--short"></span>
+        <span class="mb-page__cta">Day one</span>
+      </div>
+      <div class="mb-t mb-found">
+        <p class="mb-label">Then, every month</p>
+        <ul class="mb-found__set">
+          <li>New pages</li>
+          <li>Fresh content</li>
+          <li>Improvements</li>
+        </ul>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 2 · NEVER FINISHED ---------------------------------------------------- -->
-  <section class="band band--deep" aria-labelledby="nf-title">
-    <div class="wrap nf-split">
-      <div class="nf-copy">
-        <h2 class="sec-title sec-title--wide reveal" id="nf-title">Websites are never really <em>finished.</em></h2>
-        <p class="lead reveal">Your business changes, search changes, technology changes, and there are always updates, fixes, new content, SEO improvements, design refinements, and new opportunities to address.</p>
+<!-- ============ NEVER DONE ============ -->
+<section class="band" aria-labelledby="done-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="done-h">Your website is never really done. <span class="h-green">Launch is just the beginning.</span></h2>
+      <p class="lead"><strong>We build amazing websites.</strong> But the best website in the world starts aging the day it launches. New pages go up, and while they do, older pages quietly fall behind — dated images, stale content, sections that no longer reflect where your business is now.</p>
+      <p class="lead">That's the reality of a living website, and it's exactly what most companies have no plan for.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ALWAYS MORE ============ -->
+<section class="band band--tint" aria-labelledby="more-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="more-h">There's always more to do.</h2>
+    </div>
+    <ul class="checks">
+      <li><strong>New content to add</strong> so you keep ranking.</li>
+      <li><strong>New pages to add</strong> that expand your brand and presence.</li>
+      <li><strong>Service and product pages that actually drive revenue</strong> — added, improved, and optimized to convert.</li>
+      <li><strong>Existing pages to improve</strong> — homepage, subpages, and the content already working for you.</li>
+      <li><strong>Navigation and menu structure</strong> to rethink as the site grows.</li>
+      <li><strong>Design, UX, and performance</strong> to sharpen over time.</li>
+    </ul>
+    <div class="band-cta">
+      <a class="btn btn--solid" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call to Discuss
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="band-cta__note">We'll help you prioritize what moves the needle first.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TWO WAYS ============ -->
+<section class="band" id="support" aria-labelledby="ways-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="ways-h">Two ways to use your hours.</h2>
+      <p class="lead">Ongoing support keeps your website current. Website Evolution is how we keep making it better. Same hours, two ways they get spent.</p>
+    </div>
+    <div class="offers">
+      <div class="offer">
+        <h3>Ongoing Website Support</h3>
+        <p>All the regular updates a business website needs, on demand. Content changes, new pages, staff and promo updates, design tweaks, technical fixes, integrations, forms, and launches. Send what needs to happen — your hours cover whatever comes up.</p>
       </div>
-
-      <div class="ticker reveal" role="log" aria-live="off" aria-label="Recent website changes">
-        <div class="ticker-frame">
-          <div class="ticker-head">
-            <span class="ticker-live" aria-hidden="true"></span>
-            <span>Recent changes</span>
-            <span class="ticker-head__r">One site, one month</span>
-          </div>
-          <div class="ticker-view">
-            <ul class="ticker-list" id="ticker">
-              <li class="t-row"><span class="t-time">just now</span><span class="t-act">v3.4.1 deployed</span><span class="t-tag t-fix">Fix</span></li>
-              <li class="t-row"><span class="t-time">1h ago</span><span class="t-act">FAQ schema added</span><span class="t-tag t-seo">SEO</span></li>
-              <li class="t-row"><span class="t-time">2h ago</span><span class="t-act"><svg aria-hidden="true"><use href="#i-heat"/></svg>Heatmaps scanned</span><span class="t-tag t-heat">Heat</span></li>
-              <li class="t-row"><span class="t-time">3h ago</span><span class="t-act">Hero copy updated</span><span class="t-tag t-con">Content</span></li>
-              <li class="t-row"><span class="t-time">yesterday</span><span class="t-act">Fall promo landing page</span><span class="t-tag t-lau">Launch</span></li>
-              <li class="t-row"><span class="t-time">yesterday</span><span class="t-act">Mobile menu rebuilt</span><span class="t-tag t-des">Design</span></li>
-              <li class="t-row"><span class="t-time">2d ago</span><span class="t-act">HubSpot form connected</span><span class="t-tag t-int">Integration</span></li>
-              <li class="t-row"><span class="t-time">3d ago</span><span class="t-act">Two new team bios added</span><span class="t-tag t-con">Content</span></li>
-              <li class="t-row"><span class="t-time">4d ago</span><span class="t-act">Metadata on 12 pages</span><span class="t-tag t-seo">SEO</span></li>
-              <li class="t-row"><span class="t-time">5d ago</span><span class="t-act">Contact form fixed on Safari</span><span class="t-tag t-fix">Fix</span></li>
-              <li class="t-row"><span class="t-time">6d ago</span><span class="t-act">Analytics review sent</span><span class="t-tag t-ins">Insight</span></li>
-            </ul>
-          </div>
-        </div>
-        <p class="ticker-cap">A month, roughly. Whatever your site needs.</p>
+      <div class="offer" id="evolution">
+        <h3>Website Evolution</h3>
+        <p>This is where we shine. Every month we focus on your most important pages and make them better — reviewing how they actually perform, refreshing old content and images, improving design and UX, and rethinking structure as your site grows. Month after month, your website keeps getting better instead of slowly falling behind.</p>
+        <p class="offer-min">Available on plans of 3+ hours per month</p>
       </div>
     </div>
-  </section>
-
-  <!-- 3 · HOURS NEEDED ------------------------------------------------------ -->
-  <section class="band band--tint" id="hours-needed" aria-labelledby="hours-title">
-    <div class="wrap stack">
-      <h2 class="sec-title sec-title--wide reveal" id="hours-title">How many hours does your business need each month?</h2>
-      <p class="lead reveal">In our experience, most active small to midsize businesses need <strong>5&ndash;10 hours per month</strong> just to handle normal website updates, fixes, business changes, SEO/AIO optimization, and ongoing improvements. Your one core page per month Evolution goal sits on top of that.</p>
-
-      <!-- Each tier's bar width lives in the stylesheet, on the tier's own class. -->
-      <div class="tiers reveal">
-        <div class="tier tier--light">
-          <div class="tier-txt">
-            <span class="tier-lab">Lightly updated small business</span>
-            <span class="tier-hrs">3&ndash;5 hrs</span>
-          </div>
-          <div class="tier-bar"><i></i></div>
-        </div>
-        <div class="tier tier--typical tier--anchor">
-          <div class="tier-txt">
-            <span class="tier-lab">Typical active small business <span class="compare-tag tag-green">Most businesses</span></span>
-            <span class="tier-hrs">5&ndash;10 hrs</span>
-          </div>
-          <div class="tier-bar"><i></i></div>
-        </div>
-        <div class="tier tier--active">
-          <div class="tier-txt">
-            <span class="tier-lab">Active small / midsize company</span>
-            <span class="tier-hrs">8&ndash;15 hrs</span>
-          </div>
-          <div class="tier-bar"><i></i></div>
-        </div>
-        <div class="tier tier--high">
-          <div class="tier-txt">
-            <span class="tier-lab">Highly active site with regular SEO/AIO, content, campaigns, and page evolution</span>
-            <span class="tier-hrs">15&ndash;20+ hrs</span>
-          </div>
-          <div class="tier-bar"><i></i></div>
-        </div>
-      </div>
+    <div class="band-cta">
+      <a class="btn btn--solid" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call to Discuss
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="band-cta__note">Plans start at 5 hours per month and scale to 20. Need more in a particular month? Just add hours. Unused hours bank and roll forward.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 4 · TWO WAYS ---------------------------------------------------------- -->
-  <section class="band" id="support" aria-labelledby="ways-title">
-    <div class="wrap stack">
-      <h2 class="sec-title sec-title--wide reveal" id="ways-title">Two ways to use your hours.</h2>
-      <p class="lead reveal">Ongoing support keeps your website current. Website Evolution is how we keep making it better. Same hours, two ways they get spent.</p>
-
-      <div class="plans reveal mt-10">
-        <article class="plan plan--sup">
-          <span class="plan-mark" aria-hidden="true"><svg><use href="#i-support"/></svg></span>
-          <span class="plan-tag">Support</span>
-          <h3>Ongoing Website Support</h3>
-          <p>All the regular updates a business website needs, on demand. Content changes, new pages, staff and promo updates, design tweaks, technical fixes, integrations, forms, and launches. Send what needs to happen — your hours cover whatever comes up.</p>
-        </article>
-
-        <article class="plan plan--evo" id="evolution">
-          <span class="plan-mark" aria-hidden="true"><svg><use href="#i-evolve"/></svg></span>
-          <span class="plan-tag">Evolution</span>
-          <h3>Website Evolution</h3>
-          <p>We focus on your most important pages. We study how each one actually performs — <span class="phrase">analytics, heatmaps, search visibility, user behavior, conversion signals</span> — then rework the design, UX, content, SEO, and AIO to make it work harder. When a section needs rebuilt, we rebuild it.</p>
-          <p class="plan-min">5 hour minimum plan</p>
-        </article>
-      </div>
-
-      <p class="note reveal">Plans start at 5 hours per month and scale to 20. Need more in a particular month? Just add hours. <strong>Unused hours bank and roll forward.</strong></p>
-
-      <div class="btn-row reveal mt-12">
-        <a class="btn btn--solid" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call to Discuss<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
+<!-- ============ CLOSING ============ -->
+<section class="band band--cta" aria-labelledby="final-h">
+  <div class="wrap close-inner">
+    <h2 id="final-h">Your website should get better every month.</h2>
+    <p>Tell us how your site is used and we'll recommend a monthly hour level.</p>
+    <div class="btn-row">
+      <a class="btn btn--solid" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call to Discuss
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
     </div>
-  </section>
-
-  <!-- 5 · CLOSING CTA ------------------------------------------------------- -->
-  <section class="band band--cta final" id="contact" aria-labelledby="final-title">
-    <div class="wrap stack reveal">
-      <h2 class="sec-title" id="final-title">Your website should get better every month.</h2>
-      <p class="lead measure-58 mt-10">Tell us how your site is used and we will recommend a monthly hour level.</p>
-      <div class="btn-row center mt-12">
-        <a class="btn btn--solid" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call to Discuss<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 
 </main>
 

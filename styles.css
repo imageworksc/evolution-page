@@ -531,7 +531,6 @@ a { color: inherit; }
     }
   }
 }
-}
 
 /* --------------------------------------------------------------------------
    8. THE HERO FIGURE — launch, then every month
@@ -545,7 +544,7 @@ a { color: inherit; }
   flex-direction: column;
   gap: .875rem;
   width: 100%;
-  max-width: 26rem;
+  max-width: 28.75rem;
   margin-inline: auto;
 }
 .mb-t {
@@ -621,7 +620,7 @@ a { color: inherit; }
 }
 
 /* every month after: narrower, stepped right */
-.mb-found { width: 84%; margin-left: auto; }
+.mb-found { width: 90%; margin-left: auto; }
 .mb-found__set {
   display: flex;
   flex-wrap: wrap;
@@ -673,6 +672,8 @@ a { color: inherit; }
   align-items: flex-start;
   gap: 1.125rem;
 }
+/* the green half of the heading always starts its own line */
+.nf-copy .sec-title em { display: block; }
 
 .ticker { width: 100%; }
 .ticker-frame {

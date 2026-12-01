@@ -57,8 +57,8 @@
 <!-- The stylesheet first; the font is preloaded so the headline paints in the
      right face; the script runs in the head on purpose — see app.js. -->
 <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612011636">
-<script src="app.js?v=202612011636"></script>
+<link rel="stylesheet" href="styles.css?v=202612011640">
+<script src="app.js?v=202612011640"></script>
 </head>
 <body>
 
@@ -196,38 +196,62 @@
   </section>
 
   <!-- 3 · ALWAYS MORE ----------------------------------------------------- -->
-  <section class="band band--deep band--deep-alt more" id="always-more" aria-labelledby="more-title">
-    <div class="wrap">
-      <h2 class="sec-title reveal" id="more-title">There's always more to do.</h2>
-
-      <ul class="more-grid reveal">
-        <li>
-          <span class="more-ic" aria-hidden="true"><svg><use href="#i-content"/></svg></span>
-          <p><strong>New content to add</strong> so you keep ranking.</p>
-        </li>
-        <li>
-          <span class="more-ic" aria-hidden="true"><svg><use href="#i-pages"/></svg></span>
-          <p><strong>New pages to add</strong> that expand your brand and presence.</p>
-        </li>
-        <li>
-          <span class="more-ic" aria-hidden="true"><svg><use href="#i-revenue"/></svg></span>
-          <p><strong>Service and product pages that actually drive revenue</strong> — added, improved, and optimized to convert.</p>
-        </li>
-        <li>
-          <span class="more-ic" aria-hidden="true"><svg><use href="#i-improve"/></svg></span>
-          <p><strong>Existing pages to improve</strong> — homepage, subpages, and the content already working for you.</p>
-        </li>
-        <li>
-          <span class="more-ic" aria-hidden="true"><svg><use href="#i-nav"/></svg></span>
-          <p><strong>Navigation and menu structure</strong> to rethink as the site grows.</p>
-        </li>
-        <li>
-          <span class="more-ic" aria-hidden="true"><svg><use href="#i-perf"/></svg></span>
-          <p><strong>Design, UX, and performance</strong> to sharpen over time.</p>
-        </li>
-      </ul>
-
-      <div class="more-cta reveal">
+  <section class="band" id="always-more" aria-labelledby="more-title">
+    <!-- The six jobs as long rows in one list: the name and its tag on the
+         left, what it does on the right. Revenue pages take the green. -->
+    <div class="wrap stack">
+      <h2 class="sec-title sec-title--wide reveal" id="more-title">There's always more to do.</h2>
+      <div class="more-list reveal">
+        <article class="more-row">
+          <div class="more-name">
+            <span class="more-icon" aria-hidden="true"><svg><use href="#i-content"/></svg></span>
+            <span class="compare-tag tag-neutral">Rankings</span>
+            <h3>New content to add</h3>
+          </div>
+          <p class="more-text">So you keep ranking.</p>
+        </article>
+        <article class="more-row">
+          <div class="more-name">
+            <span class="more-icon" aria-hidden="true"><svg><use href="#i-pages"/></svg></span>
+            <span class="compare-tag tag-neutral">Growth</span>
+            <h3>New pages to add</h3>
+          </div>
+          <p class="more-text">That expand your brand and presence.</p>
+        </article>
+        <article class="more-row more-row--best">
+          <div class="more-name">
+            <span class="more-icon" aria-hidden="true"><svg><use href="#i-revenue"/></svg></span>
+            <span class="compare-tag tag-green">Revenue</span>
+            <h3>Service and product pages that actually drive revenue</h3>
+          </div>
+          <p class="more-text">Added, improved, and optimized to convert.</p>
+        </article>
+        <article class="more-row">
+          <div class="more-name">
+            <span class="more-icon" aria-hidden="true"><svg><use href="#i-improve"/></svg></span>
+            <span class="compare-tag tag-neutral">Improvement</span>
+            <h3>Existing pages to improve</h3>
+          </div>
+          <p class="more-text">Homepage, subpages, and the content already working for you.</p>
+        </article>
+        <article class="more-row">
+          <div class="more-name">
+            <span class="more-icon" aria-hidden="true"><svg><use href="#i-nav"/></svg></span>
+            <span class="compare-tag tag-neutral">Structure</span>
+            <h3>Navigation and menu structure</h3>
+          </div>
+          <p class="more-text">To rethink as the site grows.</p>
+        </article>
+        <article class="more-row">
+          <div class="more-name">
+            <span class="more-icon" aria-hidden="true"><svg><use href="#i-perf"/></svg></span>
+            <span class="compare-tag tag-neutral">Experience</span>
+            <h3>Design, UX, and performance</h3>
+          </div>
+          <p class="more-text">To sharpen over time.</p>
+        </article>
+      </div>
+      <div class="btn-row more-cta reveal mt-12">
         <a class="btn btn--solid" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call to Discuss<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <p>We'll help you prioritize what moves the needle first.</p>
       </div>

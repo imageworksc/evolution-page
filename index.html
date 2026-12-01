@@ -57,8 +57,8 @@
 <!-- The stylesheet first; the font is preloaded so the headline paints in the
      right face; the script runs in the head on purpose — see app.js. -->
 <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612011640">
-<script src="app.js?v=202612011640"></script>
+<link rel="stylesheet" href="styles.css?v=202612011644">
+<script src="app.js?v=202612011644"></script>
 </head>
 <body>
 
@@ -81,35 +81,6 @@
     </symbol>
     <symbol id="i-heat" viewBox="0 0 24 24">
       <path d="M12 3s5 4 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .5 1.5 1 2 1.5 2 0-3 1.5-6 1.5-6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <!-- The six jobs in "always more to do", same recipe. -->
-    <symbol id="i-content" viewBox="0 0 24 24">
-      <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="i-pages" viewBox="0 0 24 24">
-      <path d="M8 3.5h7l4 4v10H8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-      <path d="M5 7v13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M13.5 10v5M11 12.5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-revenue" viewBox="0 0 24 24">
-      <path d="M4 19.5h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-      <path d="M6.5 16v-3M11 16v-6M15.5 16V7.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-      <polyline points="17 4.5 20 4.5 20 7.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M20 4.5l-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-improve" viewBox="0 0 24 24">
-      <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-      <polyline points="19.5 4 19.5 7.5 16 7.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-      <polyline points="9 12.2 11.2 14.4 15.2 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="i-nav" viewBox="0 0 24 24">
-      <rect x="3.5" y="4.5" width="17" height="15" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/>
-      <path d="M3.5 9h17M7 6.75h.01M9.5 6.75h.01M7 12.5h4M7 15.5h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-perf" viewBox="0 0 24 24">
-      <path d="M4.5 17a7.5 7.5 0 1 1 15 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-      <path d="M12 17l3.5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-      <path d="M12 17h.01" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
     </symbol>
   </defs>
 </svg>
@@ -161,99 +132,53 @@
   <!-- 2 · NEVER FINISHED ---------------------------------------------------- -->
   <section class="band band--deep" aria-labelledby="nf-title">
     <div class="wrap nf-split">
+      <h2 class="sec-title sec-title--wide reveal" id="nf-title">Your website is never really done. <em>Launch is just the beginning.</em></h2>
       <div class="nf-copy">
-        <h2 class="sec-title sec-title--wide reveal" id="nf-title">Your website is never really done. <em>Launch is just the beginning.</em></h2>
         <p class="lead reveal"><strong>We build amazing websites.</strong> But the best website in the world starts aging the day it launches. New pages go up, and while they do, older pages quietly fall behind — dated images, stale content, sections that no longer reflect where your business is now.</p>
         <p class="lead reveal">That's the reality of a living website, and it's exactly what most companies have no plan for.</p>
-      </div>
-
-      <div class="ticker reveal" role="log" aria-live="off" aria-label="Recent website changes">
-        <div class="ticker-frame">
-          <div class="ticker-head">
-            <span class="ticker-live" aria-hidden="true"></span>
-            <span>Recent changes</span>
-            <span class="ticker-head__r">One site, one month</span>
-          </div>
-          <div class="ticker-view">
-            <ul class="ticker-list" id="ticker">
-              <li class="t-row"><span class="t-time">just now</span><span class="t-act">New blog post published</span><span class="t-tag t-con">Content</span></li>
-              <li class="t-row"><span class="t-time">1h ago</span><span class="t-act">Homepage images refreshed</span><span class="t-tag t-des">Design</span></li>
-              <li class="t-row"><span class="t-time">2h ago</span><span class="t-act"><svg aria-hidden="true"><use href="#i-heat"/></svg>Services page reviewed</span><span class="t-tag t-heat">Heat</span></li>
-              <li class="t-row"><span class="t-time">3h ago</span><span class="t-act">New product page launched</span><span class="t-tag t-lau">Launch</span></li>
-              <li class="t-row"><span class="t-time">yesterday</span><span class="t-act">Pricing page optimized</span><span class="t-tag t-ins">Convert</span></li>
-              <li class="t-row"><span class="t-time">yesterday</span><span class="t-act">Main menu restructured</span><span class="t-tag t-des">Design</span></li>
-              <li class="t-row"><span class="t-time">2d ago</span><span class="t-act">About page rewritten</span><span class="t-tag t-con">Content</span></li>
-              <li class="t-row"><span class="t-time">3d ago</span><span class="t-act">Page speed improved</span><span class="t-tag t-fix">Speed</span></li>
-              <li class="t-row"><span class="t-time">4d ago</span><span class="t-act">New location page added</span><span class="t-tag t-lau">Launch</span></li>
-              <li class="t-row"><span class="t-time">5d ago</span><span class="t-act">Keywords mapped for new pages</span><span class="t-tag t-seo">SEO</span></li>
-              <li class="t-row"><span class="t-time">6d ago</span><span class="t-act">Stale case studies updated</span><span class="t-tag t-con">Content</span></li>
-            </ul>
-          </div>
-        </div>
-        <p class="ticker-cap">A month, roughly. Whatever your site needs.</p>
       </div>
     </div>
   </section>
 
   <!-- 3 · ALWAYS MORE ----------------------------------------------------- -->
   <section class="band" id="always-more" aria-labelledby="more-title">
-    <!-- The six jobs as long rows in one list: the name and its tag on the
-         left, what it does on the right. Revenue pages take the green. -->
-    <div class="wrap stack">
-      <h2 class="sec-title sec-title--wide reveal" id="more-title">There's always more to do.</h2>
-      <div class="more-list reveal">
-        <article class="more-row">
-          <div class="more-name">
-            <span class="more-icon" aria-hidden="true"><svg><use href="#i-content"/></svg></span>
-            <span class="compare-tag tag-neutral">Rankings</span>
-            <h3>New content to add</h3>
+    <!-- A month of changes to one site rolls past on the left; the list of
+         what there always is to do holds the right. -->
+    <div class="wrap more-split">
+      <div class="ticker ticker--solid reveal" role="log" aria-live="off" aria-label="Recent website changes">
+        <div class="ticker-frame">
+          <div class="ticker-head">
+            <span class="ticker-live" aria-hidden="true"></span>
+            <span>Recent changes</span>
+            <span class="ticker-head__r">This month</span>
           </div>
-          <p class="more-text">So you keep ranking.</p>
-        </article>
-        <article class="more-row">
-          <div class="more-name">
-            <span class="more-icon" aria-hidden="true"><svg><use href="#i-pages"/></svg></span>
-            <span class="compare-tag tag-neutral">Growth</span>
-            <h3>New pages to add</h3>
+          <div class="ticker-view">
+            <ul class="ticker-list" id="ticker">
+              <li class="t-row"><span class="t-time">just now</span><span class="t-act">New blog post published</span><span class="t-tag t-con">Content</span></li>
+              <li class="t-row"><span class="t-time">2h ago</span><span class="t-act">New product page launched</span><span class="t-tag t-lau">Launch</span></li>
+              <li class="t-row"><span class="t-time">yesterday</span><span class="t-act">Service page optimized</span><span class="t-tag t-ins">Convert</span></li>
+              <li class="t-row"><span class="t-time">2d ago</span><span class="t-act">Homepage images refreshed</span><span class="t-tag t-des">Design</span></li>
+              <li class="t-row"><span class="t-time">3d ago</span><span class="t-act">Main menu restructured</span><span class="t-tag t-des">Design</span></li>
+              <li class="t-row"><span class="t-time">5d ago</span><span class="t-act">Page speed improved</span><span class="t-tag t-fix">Speed</span></li>
+            </ul>
           </div>
-          <p class="more-text">That expand your brand and presence.</p>
-        </article>
-        <article class="more-row more-row--best">
-          <div class="more-name">
-            <span class="more-icon" aria-hidden="true"><svg><use href="#i-revenue"/></svg></span>
-            <span class="compare-tag tag-green">Revenue</span>
-            <h3>Service and product pages that actually drive revenue</h3>
-          </div>
-          <p class="more-text">Added, improved, and optimized to convert.</p>
-        </article>
-        <article class="more-row">
-          <div class="more-name">
-            <span class="more-icon" aria-hidden="true"><svg><use href="#i-improve"/></svg></span>
-            <span class="compare-tag tag-neutral">Improvement</span>
-            <h3>Existing pages to improve</h3>
-          </div>
-          <p class="more-text">Homepage, subpages, and the content already working for you.</p>
-        </article>
-        <article class="more-row">
-          <div class="more-name">
-            <span class="more-icon" aria-hidden="true"><svg><use href="#i-nav"/></svg></span>
-            <span class="compare-tag tag-neutral">Structure</span>
-            <h3>Navigation and menu structure</h3>
-          </div>
-          <p class="more-text">To rethink as the site grows.</p>
-        </article>
-        <article class="more-row">
-          <div class="more-name">
-            <span class="more-icon" aria-hidden="true"><svg><use href="#i-perf"/></svg></span>
-            <span class="compare-tag tag-neutral">Experience</span>
-            <h3>Design, UX, and performance</h3>
-          </div>
-          <p class="more-text">To sharpen over time.</p>
-        </article>
+        </div>
       </div>
-      <div class="btn-row more-cta reveal mt-12">
-        <a class="btn btn--solid" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call to Discuss<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <p>We'll help you prioritize what moves the needle first.</p>
+
+      <div class="more-copy">
+        <h2 class="sec-title reveal" id="more-title">There's always more to do.</h2>
+        <ul class="checks reveal">
+          <li><strong>New content to add</strong> so you keep ranking.</li>
+          <li><strong>New pages to add</strong> that expand your brand and presence.</li>
+          <li><strong>Service and product pages that actually drive revenue</strong> — added, improved, and optimized to convert.</li>
+          <li><strong>Existing pages to improve</strong> — homepage, subpages, and the content already working for you.</li>
+          <li><strong>Navigation and menu structure</strong> to rethink as the site grows.</li>
+          <li><strong>Design, UX, and performance</strong> to sharpen over time.</li>
+        </ul>
+        <div class="btn-row more-cta reveal mt-12">
+          <a class="btn btn--solid" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call to Discuss<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p>We'll help you prioritize what moves the needle first.</p>
+        </div>
       </div>
     </div>
   </section>

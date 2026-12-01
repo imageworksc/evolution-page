@@ -13,7 +13,7 @@
      6. Buttons
      7. Hero
      8. The hero figure
-     9. Changelog — the deep band
+     9. Never done, and the changelog
     10. Always more
     11. Program cards
     12. Closing CTA
@@ -695,15 +695,17 @@ a { color: inherit; }
 }
 
 /* --------------------------------------------------------------------------
-   9. CHANGELOG — Websites are never really finished
-   The copy holds the left of the deep band; on the right, a month of changes
-   to one site rolls past behind a frame. Pointing at it stops the roll.
+   9. NEVER DONE, AND THE CHANGELOG
+   The deep band is copy only: the heading on the left, its two paragraphs
+   on the right. The changelog — a month of changes to one site rolling past
+   behind a frame — now sits in the next section, on a navy panel of its
+   own. Pointing at it stops the roll.
    -------------------------------------------------------------------------- */
 .nf-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-  gap: clamp(2.25rem, 5vw, 4.5rem);
-  align-items: center;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  align-items: start;
 }
 .nf-copy {
   display: flex;
@@ -712,7 +714,7 @@ a { color: inherit; }
   gap: 1.125rem;
 }
 /* the green half of the heading always starts its own line */
-.nf-copy .sec-title em { display: block; }
+.nf-split .sec-title em { display: block; }
 
 .ticker { width: 100%; }
 .ticker-frame {
@@ -820,110 +822,83 @@ a { color: inherit; }
 .t-ins  { color: #a5f0c9; border-color: rgba(165, 240, 201, .45); }
 .t-heat { color: #ff9b6b; border-color: rgba(255, 155, 107, .5); }
 
-.ticker-cap {
-  margin-top: .75rem;
-  font-size: .8125rem;
-  font-weight: 600;
-  text-align: right;
-  color: rgba(226, 238, 252, .55);
+/* On a light band the frame brings its own navy, and the view is cut down
+   to four rows at a time. */
+.ticker--solid .ticker-frame {
+  border: 0;
+  background: linear-gradient(160deg, #1d569a 0%, #164784 40%, #0d2748 100%);
+  box-shadow: var(--shadow-card), 0 1.5rem 3rem rgba(20, 40, 80, .18);
 }
+.ticker--solid .ticker-view { height: 13.5rem; }
+.ticker--solid .ticker-list { animation-duration: 26s; }
 
 /* --------------------------------------------------------------------------
    10. ALWAYS MORE — There's always more to do
-   The same long-row list the Custom Web Design page uses for "AI, Template,
-   or Custom-Built": one white list, each job a row with its icon, tag and
-   name holding a fixed column on the left and what it does reading across
-   the rest. Revenue pages carry a green icon and tag, so the eye lands there.
-   Under the cursor a row tints, its icon fills and a green rule wipes in.
+   A split on white: the changelog panel on the left, and on the right the
+   heading over an open list — hairline rows, each led by a green tick in a
+   tinted disc — with the call underneath. On narrow screens the copy comes
+   first and the panel follows.
    -------------------------------------------------------------------------- */
-.more-list {
-  width: 100%;
-  margin-top: .625rem;
-  border-radius: var(--r);
-  overflow: hidden;
-  background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
-  box-shadow: var(--shadow-card);
-}
-.more-row {
-  position: relative;
+.more-split {
   display: grid;
-  grid-template-columns: minmax(0, 23.75rem) minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(2.25rem, 5vw, 4.5rem);
   align-items: center;
-  padding: clamp(1.375rem, 2.4vw, 1.875rem) clamp(1.375rem, 3vw, 2.5rem);
-  border-top: 1px solid var(--border-soft);
-  transition: background-color .35s var(--ease);
 }
-.more-row:first-child { border-top: 0; }
-.more-row:hover { background: var(--tint-blue); }
+.more-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.125rem;
+}
 
-/* the rule wipes in from the left */
-.more-row::after {
+.checks { width: 100%; margin-top: .375rem; }
+.checks li {
+  position: relative;
+  padding: .875rem 0 .875rem 2.5rem;
+  border-top: 1px solid rgba(20, 60, 102, .12);
+  font-size: var(--step-1);
+  line-height: 1.55;
+  color: var(--muted);
+}
+.checks li:last-child { border-bottom: 1px solid rgba(20, 60, 102, .12); }
+.checks strong { color: var(--navy); font-weight: 700; }
+/* the disc */
+.checks li::before {
   content: '';
   position: absolute;
   left: 0;
-  right: 0;
-  bottom: -1px;
-  block-size: 2px;
-  background: var(--green);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .45s var(--ease);
-}
-.more-row:hover::after { transform: scaleX(1); }
-
-.more-name {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas: "icon tag" "icon name";
-  align-items: center;
-  justify-items: start;
-  gap: .375rem 1rem;
-}
-.more-icon {
-  grid-area: icon;
-  display: grid;
-  place-items: center;
-  inline-size: 3rem;
-  block-size: 3rem;
+  top: .9375rem;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
   border-radius: 50%;
-  background: var(--tint-blue);
-  color: var(--blue);
-  transition: background-color .35s var(--ease), color .35s var(--ease), transform .35s var(--ease);
+  background: var(--tint-green);
 }
-.more-icon svg { inline-size: 1.375rem; block-size: 1.375rem; }
-.more-row:hover .more-icon { background: var(--navy); color: #fff; transform: scale(1.08); }
-.more-name .compare-tag { grid-area: tag; }
-.more-name h3 {
-  grid-area: name;
-  font-size: 1.1875rem;
-  line-height: 1.25;
-  letter-spacing: -.015em;
-  transition: transform .35s var(--ease);
+/* the tick */
+.checks li::after {
+  content: '';
+  position: absolute;
+  left: .5rem;
+  top: 1.375rem;
+  inline-size: .5625rem;
+  block-size: .3125rem;
+  border-left: 2px solid var(--green-ink);
+  border-bottom: 2px solid var(--green-ink);
+  transform: rotate(-45deg);
 }
-.more-row:hover .more-name h3 { transform: translateX(.25rem); }
-
-.more-text { font-size: var(--step-1); line-height: 1.65; color: var(--muted); }
-
-.tag-neutral { background: var(--grey-soft); color: #4f5f77; }
-
-/* the revenue row: still white, marked by a green icon and tag */
-.more-row--best .more-icon { background: var(--green); color: #143c1f; }
-.more-row--best:hover .more-icon { background: var(--navy); color: #fff; }
-.more-row--best .compare-tag { background: var(--tint-green); color: var(--green-ink); }
 
 .more-cta { align-items: center; gap: .75rem 1.25rem; }
 .more-cta p { font-size: var(--step-0); line-height: 1.5; color: var(--muted); }
 
-/* the rows arrive one after the other */
+/* the ticks pop in one after another the first time the list is read */
 @media (prefers-reduced-motion: no-preference) {
-  [data-anim="on"] .more-list.is-revealed .more-row { animation: card-rise .55s var(--ease) backwards; }
-  [data-anim="on"] .more-list.is-revealed .more-row:nth-child(1) { animation-delay: .08s; }
-  [data-anim="on"] .more-list.is-revealed .more-row:nth-child(2) { animation-delay: .16s; }
-  [data-anim="on"] .more-list.is-revealed .more-row:nth-child(3) { animation-delay: .24s; }
-  [data-anim="on"] .more-list.is-revealed .more-row:nth-child(4) { animation-delay: .32s; }
-  [data-anim="on"] .more-list.is-revealed .more-row:nth-child(5) { animation-delay: .40s; }
-  [data-anim="on"] .more-list.is-revealed .more-row:nth-child(6) { animation-delay: .48s; }
+  [data-anim="on"] .checks.is-revealed li::before { animation: mark-in .5s var(--ease) backwards; }
+  [data-anim="on"] .checks.is-revealed li:nth-child(1)::before { animation-delay: .15s; }
+  [data-anim="on"] .checks.is-revealed li:nth-child(2)::before { animation-delay: .25s; }
+  [data-anim="on"] .checks.is-revealed li:nth-child(3)::before { animation-delay: .35s; }
+  [data-anim="on"] .checks.is-revealed li:nth-child(4)::before { animation-delay: .45s; }
+  [data-anim="on"] .checks.is-revealed li:nth-child(5)::before { animation-delay: .55s; }
+  [data-anim="on"] .checks.is-revealed li:nth-child(6)::before { animation-delay: .65s; }
 }
 
 /* --------------------------------------------------------------------------
@@ -1116,9 +1091,9 @@ a { color: inherit; }
   .cw-hero { grid-template-columns: minmax(0, 1fr); }
   .mb { margin-inline: 0; }
 
-  .nf-split { grid-template-columns: minmax(0, 1fr); align-items: start; }
-  .more-row { grid-template-columns: minmax(0, 1fr); gap: .875rem; }
-  .ticker-view { height: 18rem; }
+  .nf-split { grid-template-columns: minmax(0, 1fr); }
+  .more-split { grid-template-columns: minmax(0, 1fr); }
+  .more-split .ticker { order: 2; max-width: 34rem; }
 
   .plans { grid-template-columns: minmax(0, 1fr); }
 }
@@ -1182,7 +1157,6 @@ a { color: inherit; }
   /* the lifts under the cursor are dropped */
   .mb-t:hover,
   .plan:hover { transform: none; }
-  .more-row:hover .more-icon { transform: none; }
 }
 
 /* --------------------------------------------------------------------------

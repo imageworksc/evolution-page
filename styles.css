@@ -790,56 +790,49 @@ a { color: inherit; }
 
 /* --------------------------------------------------------------------------
    10. CHECKLIST — There's always more to do
-   One card of hairline rows, each led by a green tick in a tinted disc. The
-   ticks pop in one after the other the first time the card is read.
+   An open list on the band, no card: hairline rows, each led by a green tick
+   in a white disc. The ticks pop in one after the other the first time the
+   list is read.
    -------------------------------------------------------------------------- */
 .checks {
   width: 100%;
-  max-width: 55rem;
+  max-width: 47.5rem;
   margin-top: .625rem;
-  border-radius: var(--r);
-  overflow: hidden;
-  background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
-  box-shadow: var(--shadow-card);
 }
 .checks li {
   position: relative;
-  padding: 1.125rem clamp(1.375rem, 2.6vw, 2rem) 1.125rem calc(clamp(1.375rem, 2.6vw, 2rem) + 2.375rem);
-  border-top: 1px solid var(--border-soft);
+  padding: 1rem 0 1rem 2.5rem;
+  border-top: 1px solid rgba(20, 60, 102, .12);
   font-size: var(--step-1);
   line-height: 1.6;
   color: var(--muted);
-  transition: background-color .35s var(--ease);
 }
-.checks li:first-child { border-top: 0; }
-.checks li:hover { background: var(--tint-green); }
+.checks li:last-child { border-bottom: 1px solid rgba(20, 60, 102, .12); }
 .checks strong { color: var(--navy); font-weight: 700; }
 
 /* the disc */
 .checks li::before {
   content: '';
   position: absolute;
-  left: clamp(1.375rem, 2.6vw, 2rem);
-  top: 1.25rem;
+  left: 0;
+  top: 1.0625rem;
   inline-size: 1.5rem;
   block-size: 1.5rem;
   border-radius: 50%;
-  background: var(--tint-green);
-  transition: background-color .35s var(--ease);
+  background: #fff;
 }
 /* the tick */
 .checks li::after {
   content: '';
   position: absolute;
-  left: calc(clamp(1.375rem, 2.6vw, 2rem) + .5rem);
-  top: 1.6875rem;
+  left: .5rem;
+  top: 1.5rem;
   inline-size: .5625rem;
   block-size: .3125rem;
   border-left: 2px solid var(--green-ink);
   border-bottom: 2px solid var(--green-ink);
   transform: rotate(-45deg);
 }
-.checks li:hover::before { background: #fff; }
 
 @media (prefers-reduced-motion: no-preference) {
   [data-anim="on"] .checks.is-revealed li::before { animation: mark-in .5s var(--ease) backwards; }

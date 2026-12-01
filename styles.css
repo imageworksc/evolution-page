@@ -943,18 +943,15 @@ a { color: inherit; }
   color: var(--green-ink);
 }
 
-/* the footnote under the pair, on the tint */
+/* the footnote under the pair: plain copy on the band, no card */
 .note {
-  width: 100%;
-  margin-top: .375rem;
-  padding: 1.25rem 1.5rem;
-  border-radius: var(--r);
-  background: var(--tint-blue);
-  font-size: .96875rem;
-  line-height: 1.65;
-  color: var(--navy);
+  max-width: var(--measure);
+  margin-top: .875rem;
+  font-size: var(--step-1);
+  line-height: 1.7;
+  color: var(--muted);
 }
-.note strong { font-weight: 700; }
+.note strong { color: var(--navy); font-weight: 700; }
 
 /* The cards arrive in sequence — .28s apart, so the second reads as following
    the first — and their rules draw one after the other. At rest the rule is

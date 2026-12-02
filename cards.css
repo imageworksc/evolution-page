@@ -135,6 +135,31 @@
 .o-ticket .c .btn { margin-top: .875rem; }
 .o-ticket .c--hero .c-foot { border-top-color: rgba(255, 255, 255, .2); }
 
+/* ticket, refined: a header row, the hours set big, what the plan covers,
+   and a full-width call on the stub */
+.o-ticket .cs { gap: 1.75rem; }
+.o-ticket .c { padding: 1.75rem 2rem 0; border-radius: .625rem; }
+.o-ticket .c:hover { transform: translateY(-.5rem) rotate(-.6deg); }
+.o-ticket .c-tab {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: .875rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+.o-ticket .c-tab em { font-style: normal; font-weight: 600; letter-spacing: .08em; }
+.o-ticket .c-name { font-size: 1.5rem; }
+.o-ticket .c-num { margin-top: .75rem; }
+.o-ticket .c-num b { font-size: 3.75rem; letter-spacing: -.045em; }
+.o-ticket .c-copy { margin-bottom: 0; }
+.c-list { display: grid; gap: .625rem; margin: 1.5rem 0 2rem; }
+.o-ticket .c-foot { padding: 1.5rem 2rem 2rem; }
+.o-ticket .c .btn { inline-size: 100%; margin-top: 1rem; }
+.btn--navy { background: var(--navy); border-color: var(--navy); color: #fff; }
+.btn--navy:hover { background: var(--blue); border-color: var(--blue); }
+.o-ticket .c--hero .c-tab { border-bottom-color: rgba(255, 255, 255, .14); }
+.o-ticket .c--hero .c-tab em { color: rgba(226, 238, 252, .6); }
+
 /* ==========================================================================
    2. COLOUR GLOW — soft corners, a wash of brand colour, a white pill
    ========================================================================== */
@@ -265,7 +290,7 @@
 .r-tab i { inline-size: .4375rem; block-size: .4375rem; border-radius: 50%; background: var(--blue); }
 .r-name { font-size: 1.625rem; font-weight: 700; }
 .r-fig { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; text-align: left; }
-.r-fig b { font-size: 4.25rem; font-weight: 600; line-height: 1; letter-spacing: -.04em; color: var(--navy); }
+.r-fig b { font-size: 4.25rem; font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--navy); }
 .r-fig span { font-size: .875rem; line-height: 1.5; color: var(--muted); white-space: nowrap; }
 .r-fig em { font-style: normal; }
 .r-fig strong { color: var(--navy); font-weight: 700; }
@@ -279,35 +304,6 @@
   border-top: 2px dotted var(--border);
   text-align: left;
 }
-.r-f { position: relative; padding-left: 2.25rem; font-size: .9375rem; color: var(--navy); }
-.r-f::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: .0625rem;
-  inline-size: 1.375rem;
-  block-size: 1.375rem;
-  border-radius: 50%;
-  background: var(--green);
-}
-.r-f::after {
-  content: "";
-  position: absolute;
-  left: .4375rem;
-  top: .3125rem;
-  inline-size: .5rem;
-  block-size: .3125rem;
-  border-left: 2px solid #fff;
-  border-bottom: 2px solid #fff;
-  transform: rotate(-45deg);
-}
-.r-f--no { color: var(--faint); }
-.r-f--no::before {
-  background:
-    linear-gradient(45deg, transparent 46%, var(--faint) 46% 54%, transparent 54%) center / .875rem .875rem no-repeat,
-    linear-gradient(-45deg, transparent 46%, var(--faint) 46% 54%, transparent 54%) center / .875rem .875rem no-repeat;
-}
-.r-f--no::after { content: none; }
 .r .btn { margin-top: auto; }
 .r-list { margin-bottom: 2.25rem; }
 .btn--soft { background: #fff; border-color: var(--border); color: var(--navy); border-radius: .375rem; }
@@ -376,39 +372,14 @@
   display: flex;
   align-items: baseline;
   gap: .375rem;
-  margin-top: 2rem;
-  padding: .75rem 1.25rem;
-  border: 1.5px dashed #cfdbe9;
-  border-radius: .5rem;
+  margin-top: 1.75rem;
   color: var(--navy);
 }
-.d-fig b { font-size: 2.5rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.d-fig b { font-size: 3.5rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
 .d-fig span { font-size: 1.0625rem; color: var(--muted); }
 .d-price { margin-top: .75rem; font-size: .9375rem; color: var(--muted); }
 .d-price strong { color: var(--navy); }
 .d-list { display: grid; gap: 1rem; margin: 1.75rem 0 2.25rem; }
-.d-list li, .f-list li { position: relative; padding-left: 2.25rem; font-size: .9375rem; color: var(--navy); }
-.d-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: .0625rem;
-  inline-size: 1.375rem;
-  block-size: 1.375rem;
-  border-radius: 50%;
-  border: 1.5px solid #c7d8ec;
-}
-.d-list li::after, .f-list li::after {
-  content: "";
-  position: absolute;
-  left: .4375rem;
-  top: .3125rem;
-  inline-size: .5625rem;
-  block-size: .3125rem;
-  border-left: 2px solid var(--blue);
-  border-bottom: 2px solid var(--blue);
-  transform: rotate(-45deg);
-}
 .btn--grad {
   inline-size: 100%;
   margin-top: auto;
@@ -423,8 +394,6 @@
 .d--hero { padding-block-end: 3rem; }
 .d--hero::before { background: linear-gradient(90deg, #cfe8b8, #d3e3f5, #cfe8b8); background-size: 200% 100%; }
 .d--hero .d-name { padding-top: 2.5rem; }
-.d--hero .d-list li::before { border-color: #b9dc98; }
-.d--hero .d-list li::after { border-color: var(--green-ink); }
 
 /* ==========================================================================
    5. GRID FLARE — a colour block with a drifting grid and a light flare
@@ -484,36 +453,47 @@
 .f-fig span { font-size: .9375rem; color: rgba(255, 255, 255, .88); }
 .f-price { margin-top: .25rem; color: rgba(255, 255, 255, .88); font-size: .9375rem; }
 .f-price strong { color: #fff; }
-.f-frame {
-  margin-top: 1.75rem;
-  padding: .375rem;
-  border-radius: .625rem;
-  background: rgba(255, 255, 255, .4);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 .5rem 1.25rem rgba(20, 60, 102, .12);
-}
+/* the call: the IWC solid button, green on the blue tops, navy on the green */
 .f-btn {
   inline-size: 100%;
-  border-radius: .375rem;
-  background: var(--c1);
-  border-color: var(--c1);
+  margin-top: 1.75rem;
+  background: var(--green);
+  border-color: var(--green);
   color: #fff;
-  font-size: 1rem;
 }
-.f-btn:hover { background: var(--navy); border-color: var(--navy); }
+.f-btn:hover { filter: brightness(1.05); }
+.f--momentum .f-btn { background: var(--navy); border-color: var(--navy); }
 .f-list { display: grid; gap: 1.125rem; padding: 1.5rem 2rem 2.25rem; }
-.f-list li { padding-left: 2.5rem; color: var(--muted); }
-.f-list li::before {
+
+/* ==========================================================================
+   CHECKS — the IWC tick: a tinted green disc, the tick centred in it
+   ========================================================================== */
+.r-f, .d-list li, .f-list li, .c-list li {
+  position: relative;
+  padding-left: 2.25rem;
+  font-size: .9375rem;
+  line-height: 1.5;
+  color: var(--navy);
+}
+.r-f::before, .d-list li::before, .f-list li::before, .c-list li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: -.125rem;
-  inline-size: 1.625rem;
-  block-size: 1.625rem;
+  top: calc(.75em - .75rem);
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--c2), var(--c1));
-  box-shadow: 0 .25rem .625rem rgba(20, 60, 102, .2);
+  background: var(--tint-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8' fill='none' stroke='%235c9a2e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 1.125rem no-repeat;
 }
-.f-list li::after { left: .5625rem; top: .3125rem; border-color: #fff; }
+.r-f--no { color: var(--faint); }
+.r-f--no::before { background: var(--grey-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.5 8.5l7 7M15.5 8.5l-7 7' fill='none' stroke='%237d8ea1' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / 1.125rem no-repeat; }
+/* on the navy cards the disc darkens and the tick goes bright green */
+.r--hero .r-f::before,
+.o-ticket .c--hero .c-list li::before {
+  background: rgba(128, 195, 74, .18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8' fill='none' stroke='%2380c34a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 1.125rem no-repeat;
+}
+.r--hero .r-f, .o-ticket .c--hero .c-list li { color: #fff; }
+.f-list li { color: var(--muted); }
 
 /* ==========================================================================
    MOTION — the extra movement on the three kept options

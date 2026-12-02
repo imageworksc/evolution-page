@@ -1,0 +1,573 @@
+/* ==========================================================================
+   Plan card options — a review page, not part of the live landing page.
+   Loaded after styles.css, so every token, the type and the buttons are the
+   IWC ones. Each option is scoped to its own section class (.o-ledger …).
+   The rule for all of them: no glows, no gradients, no glass, no icon discs.
+   Shape, type and the hours themselves do the work.
+   ========================================================================== */
+
+/* ---- page chrome ---- */
+.cp-top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, .96);
+  border-bottom: 1px solid var(--border);
+}
+.cp-top__in {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: 1.5rem;
+}
+.cp-eyebrow {
+  font-size: .6875rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--green-ink);
+}
+.cp-title { font-size: 1.75rem; margin-top: .25rem; }
+.cp-sub { max-width: 52ch; margin-top: .375rem; font-size: .9375rem; color: var(--muted); }
+.cp-nav { display: flex; flex-wrap: wrap; gap: .375rem; max-width: 26rem; justify-content: flex-end; }
+.cp-nav a {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  font-weight: 800;
+  font-size: .9375rem;
+  color: var(--navy);
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.cp-nav a:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+.opt { scroll-margin-top: 8rem; }
+.opt-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+.opt-n {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: .85;
+  letter-spacing: -.04em;
+  color: var(--green);
+}
+.opt-name { font-size: 1.5rem; }
+.opt-ref { max-width: 60ch; margin-top: .375rem; color: var(--muted); font-size: .9375rem; }
+
+/* ---- the shared card skeleton ---- */
+.cs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+.c { position: relative; display: flex; flex-direction: column; }
+.c-top, .c-body { display: contents; }
+.c-tab, .c-ico, .c-punch { display: none; }
+.c-name { font-size: 1.375rem; }
+.c-num { display: flex; align-items: baseline; gap: .5rem; margin-top: .5rem; color: var(--navy); }
+.c-num b { font-size: 2.75rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.c-num span { font-size: .8125rem; font-weight: 600; color: var(--faint); }
+.c-copy { margin-top: 1rem; color: var(--muted); font-size: .9375rem; line-height: 1.65; }
+.c-foot { margin-top: auto; padding-top: 1.75rem; }
+.c-price { font-size: 1.0625rem; color: var(--muted); }
+.c-price strong { color: var(--navy); font-weight: 800; }
+.c .btn { margin-top: 1rem; }
+.c-ico svg { inline-size: 1.75rem; block-size: 1.75rem; }
+
+.btn--line { border-color: var(--navy); color: var(--navy); background: transparent; }
+.btn--line:hover { background: var(--navy); color: #fff; }
+
+/* ==========================================================================
+   1. EDITORIAL LEDGER — no boxes, columns on hairlines, big figures
+   ========================================================================== */
+.o-ledger .cs { gap: 0; border-top: 2px solid var(--navy); }
+.o-ledger .c { padding: 1.75rem 2.25rem .5rem; border-left: 1px solid var(--border); }
+.o-ledger .c:first-child { border-left: 0; padding-left: 0; }
+.o-ledger .c-name {
+  order: -1;
+  font-size: .75rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.o-ledger .c-num { flex-direction: column; gap: .25rem; margin-top: 1rem; }
+.o-ledger .c-num b { font-size: 6.5rem; line-height: .85; letter-spacing: -.055em; }
+.o-ledger .c-num span { text-transform: uppercase; letter-spacing: .14em; font-size: .6875rem; font-weight: 800; }
+.o-ledger .c-copy { max-width: 30ch; }
+.o-ledger .c--hero { box-shadow: inset 0 3px 0 var(--green); }
+.o-ledger .c--hero .c-num b { color: var(--green-ink); }
+.o-ledger .c--hero .c-name { color: var(--green-ink); }
+
+/* ==========================================================================
+   2. TICKET STUB — notched sides, perforated stub holds the price
+   ========================================================================== */
+.o-ticket .c {
+  --stub: 8.75rem;
+  background: #fff;
+  border-radius: .375rem;
+  padding: 2rem 2rem 0;
+  -webkit-mask:
+    radial-gradient(circle .875rem at 0 calc(100% - var(--stub)), transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle .875rem at 100% calc(100% - var(--stub)), transparent 98%, #000) right / 51% 100% no-repeat;
+          mask:
+    radial-gradient(circle .875rem at 0 calc(100% - var(--stub)), transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle .875rem at 100% calc(100% - var(--stub)), transparent 98%, #000) right / 51% 100% no-repeat;
+}
+.o-ticket .c-tab {
+  display: block;
+  order: -2;
+  margin-bottom: 1rem;
+  font-size: .6875rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.o-ticket .c-foot {
+  height: var(--stub);
+  margin: 1.75rem -2rem 0;
+  padding: 1.25rem 2rem;
+  border-top: 2px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: auto;
+}
+.o-ticket .c-body { display: flex; flex-direction: column; flex: 1; }
+.o-ticket .c-copy { margin-bottom: 1.75rem; }
+.o-ticket .c .btn { margin-top: .75rem; align-self: flex-start; }
+.o-ticket .c--hero { background: var(--navy); }
+.o-ticket .c--hero .c-name,
+.o-ticket .c--hero .c-num,
+.o-ticket .c--hero .c-price strong { color: #fff; }
+.o-ticket .c--hero .c-num b { color: var(--green); }
+.o-ticket .c--hero .c-copy,
+.o-ticket .c--hero .c-price,
+.o-ticket .c--hero .c-num span { color: rgba(226, 238, 252, .72); }
+.o-ticket .c--hero .c-tab { color: var(--green); }
+.o-ticket .c--hero .c-foot { border-top-color: rgba(255, 255, 255, .22); }
+
+/* ==========================================================================
+   3. TIME CARD — twelve slots, one punched per hour
+   ========================================================================== */
+.o-punch .c {
+  background: #fbfaf6;
+  border: 1px solid #e4e0d4;
+  border-radius: var(--r);
+  padding: 1.75rem 1.75rem 2rem;
+  transition: transform .3s var(--ease);
+}
+.o-punch .c:hover { transform: rotate(-.6deg) translateY(-.25rem); }
+.o-punch .c-top { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+.o-punch .c-name { font-size: 1.125rem; text-transform: uppercase; letter-spacing: .08em; }
+.o-punch .c-num { margin: 0; }
+.o-punch .c-num b { font-size: 1.375rem; }
+.o-punch .c-num span { font-size: .75rem; }
+.o-punch .c-punch {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: .625rem;
+  margin: 1.25rem 0 .5rem;
+  padding: .875rem;
+  border: 1px solid #e4e0d4;
+  background: #fff;
+}
+.o-punch .c-punch i {
+  aspect-ratio: 1;
+  border: 1.5px dashed #cfc9b8;
+  border-radius: 50%;
+}
+.o-punch .c-punch i.on {
+  border: 0;
+  background: var(--navy);
+  box-shadow: inset 0 .125rem .25rem rgba(0, 0, 0, .45);
+}
+.o-punch .c--hero .c-punch i.on { background: var(--green-ink); }
+.o-punch .c--hero .c-punch i:last-child { border-style: solid; border-color: var(--green-ink); }
+.o-punch .c--hero { border-color: var(--navy); border-top: .375rem solid var(--navy); }
+
+/* ==========================================================================
+   4. BENTO — the tile size is the plan size
+   ========================================================================== */
+.o-bento .cs {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-areas: "m s" "m g";
+}
+.o-bento .c { background: #fff; border: 1px solid var(--border); border-radius: var(--r); padding: 1.75rem 2rem; }
+.o-bento .c--starter { grid-area: s; }
+.o-bento .c--growth { grid-area: g; }
+.o-bento .c--momentum {
+  grid-area: m;
+  background: var(--navy);
+  border-color: var(--navy);
+  padding: 2.5rem;
+}
+.o-bento .c:not(.c--hero) .c-top { display: flex; align-items: baseline; justify-content: space-between; }
+.o-bento .c:not(.c--hero) .c-num { margin: 0; }
+.o-bento .c:not(.c--hero) .c-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.o-bento .c:not(.c--hero) .btn { margin: 0; }
+.o-bento .c--hero .c-name { color: #fff; font-size: 1.75rem; }
+.o-bento .c--hero .c-num { flex-direction: column; gap: .25rem; margin-top: auto; padding-top: 2rem; }
+.o-bento .c--hero .c-num b { font-size: 9rem; line-height: .8; letter-spacing: -.06em; color: var(--green); }
+.o-bento .c--hero .c-num span { color: rgba(226, 238, 252, .7); font-size: .9375rem; }
+.o-bento .c--hero .c-copy,
+.o-bento .c--hero .c-price { color: rgba(226, 238, 252, .78); max-width: 38ch; }
+.o-bento .c--hero .c-price strong { color: #fff; }
+.o-bento .c--hero .c-foot { margin-top: 0; }
+
+/* ==========================================================================
+   5. FOLDER TABS — a file per plan, deeper colour as hours grow
+   ========================================================================== */
+.o-folder .cs { padding-top: 2.25rem; }
+.o-folder .c {
+  --bg: #fff;
+  --line: var(--border);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 0 .25rem .25rem .25rem;
+  padding: 2rem;
+}
+.o-folder .c--growth { --bg: var(--tint-blue); --line: #cddcee; }
+.o-folder .c--momentum { --bg: var(--navy); --line: var(--navy); }
+.o-folder .c-tab {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  bottom: 100%;
+  left: -1px;
+  height: 2.25rem;
+  padding: 0 1.5rem 0 1.125rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: .375rem .375rem 0 0;
+  font-size: .6875rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* the tab sits a little further along on each folder, like a real set */
+.o-folder .c--growth .c-tab { left: 28%; }
+.o-folder .c--momentum .c-tab { left: auto; right: -1px; color: var(--green); }
+.o-folder .c--growth { border-radius: .25rem; }
+.o-folder .c--momentum { border-radius: .25rem 0 .25rem .25rem; }
+.o-folder .c--hero .c-name,
+.o-folder .c--hero .c-num,
+.o-folder .c--hero .c-price strong { color: #fff; }
+.o-folder .c--hero .c-copy,
+.o-folder .c--hero .c-price,
+.o-folder .c--hero .c-num span { color: rgba(226, 238, 252, .72); }
+
+/* ==========================================================================
+   6. COLOUR BLOCK — hours on a solid brand block, details on white
+   ========================================================================== */
+.o-block .c { background: #fff; border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow-card); }
+.o-block .c-top {
+  display: flex;
+  flex-direction: column;
+  min-height: 13rem;
+  padding: 1.75rem 2rem;
+  background: var(--tint-blue);
+}
+.o-block .c-name { font-size: 1rem; letter-spacing: .12em; text-transform: uppercase; }
+.o-block .c-num { margin-top: auto; flex-direction: column; gap: 0; }
+.o-block .c-num b { font-size: 5.5rem; line-height: .9; letter-spacing: -.05em; }
+.o-block .c-body { display: flex; flex-direction: column; flex: 1; padding: 0 2rem 2rem; }
+.o-block .c--growth .c-top { background: var(--blue); }
+.o-block .c--momentum .c-top { background: var(--navy); }
+.o-block .c--growth .c-name, .o-block .c--growth .c-num,
+.o-block .c--momentum .c-name { color: #fff; }
+.o-block .c--growth .c-num span,
+.o-block .c--momentum .c-num span { color: rgba(226, 238, 252, .72); }
+.o-block .c--momentum .c-num b { color: var(--green); }
+
+/* ==========================================================================
+   7. HARD OFFSET — navy rule, a solid shadow that turns green
+   ========================================================================== */
+.o-hard .cs { gap: 2rem; padding: 0 .5rem .5rem 0; }
+.o-hard .c {
+  background: #fff;
+  border: 2px solid var(--navy);
+  border-radius: var(--r);
+  padding: 2rem;
+  box-shadow: .5rem .5rem 0 var(--navy);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.o-hard .c:hover { transform: translate(-.25rem, -.25rem); box-shadow: .75rem .75rem 0 var(--green); }
+.o-hard .c-num {
+  align-self: flex-start;
+  margin-top: 1rem;
+  padding: .375rem .75rem;
+  border: 2px solid var(--navy);
+}
+.o-hard .c-num b { font-size: 1.75rem; }
+.o-hard .c--hero { background: var(--tint-green); }
+.o-hard .c--hero .c-num { background: var(--navy); }
+.o-hard .c--hero .c-num b { color: var(--green); }
+.o-hard .c--hero .c-num span { color: #fff; }
+.o-hard .c .btn { border-width: 2px; }
+
+/* ==========================================================================
+   8. PLAN ROWS — read like a table
+   ========================================================================== */
+.o-rows .cs { display: block; border-top: 2px solid var(--navy); }
+.o-rows .c {
+  display: grid;
+  grid-template-columns: 11rem 9rem minmax(0, 1fr) 15rem;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  transition: background-color .2s ease;
+}
+.o-rows .c:hover { background: var(--band-tint); }
+.o-rows .c-num, .o-rows .c-copy { margin: 0; }
+.o-rows .c-num { flex-direction: column; gap: 0; }
+.o-rows .c-foot { margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.o-rows .c .btn { margin-top: .625rem; }
+.o-rows .c--hero { box-shadow: inset .25rem 0 0 var(--green); background: var(--tint-green); }
+.o-rows .c--hero .c-num b { color: var(--green-ink); }
+
+/* ==========================================================================
+   9. PAPER STACK — more hours, more sheets behind
+   ========================================================================== */
+.o-stack .cs { isolation: isolate; gap: 2.5rem; padding: 0 1.25rem 1.25rem 0; }
+.o-stack .c {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 2rem;
+}
+.o-stack .c::before,
+.o-stack .c::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: #fff;
+  transition: transform .35s var(--ease);
+}
+.o-stack .c::before { transform: translate(.5rem, .5rem); }
+.o-stack .c::after { transform: translate(1rem, 1rem); z-index: -2; }
+.o-stack .c--starter::before, .o-stack .c--starter::after { content: none; }
+.o-stack .c--growth::after { content: none; }
+.o-stack .c--growth::before,
+.o-stack .c--momentum::before { background: var(--tint-blue); border-color: #cddcee; }
+.o-stack .c--momentum::after { background: var(--navy); border-color: var(--navy); }
+.o-stack .c:hover::before { transform: translate(.75rem, .75rem); }
+.o-stack .c:hover::after { transform: translate(1.5rem, 1.5rem); }
+.o-stack .c-tab {
+  display: block;
+  order: -2;
+  font-size: .6875rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: .75rem;
+}
+
+/* ==========================================================================
+   10. PLAN PICKER — one wide card and a switch
+   ========================================================================== */
+.tb-in { position: absolute; opacity: 0; pointer-events: none; }
+.tb-row {
+  display: inline-grid;
+  grid-template-columns: repeat(3, auto);
+  border: 1.5px solid var(--navy);
+  border-radius: var(--r);
+  margin-bottom: 1.5rem;
+}
+.tb-l {
+  display: flex;
+  flex-direction: column;
+  padding: .75rem 1.75rem;
+  font-weight: 800;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+.tb-l + .tb-l { border-left: 1.5px solid var(--navy); }
+.tb-l small { font-size: .75rem; font-weight: 600; color: var(--faint); }
+.tb-l:hover { background: var(--band-tint); }
+#o10-starter:checked ~ .tb-row .tb-l--starter,
+#o10-growth:checked ~ .tb-row .tb-l--growth,
+#o10-momentum:checked ~ .tb-row .tb-l--momentum { background: var(--navy); color: #fff; }
+#o10-starter:checked ~ .tb-row .tb-l--starter small,
+#o10-growth:checked ~ .tb-row .tb-l--growth small,
+#o10-momentum:checked ~ .tb-row .tb-l--momentum small { color: var(--green); }
+.tb-in:focus-visible ~ .tb-row { box-shadow: var(--ring); }
+.tb-p { display: none; }
+#o10-starter:checked ~ .tb-panels .tb-p--starter,
+#o10-growth:checked ~ .tb-panels .tb-p--growth,
+#o10-momentum:checked ~ .tb-panels .tb-p--momentum {
+  display: grid;
+  animation: tb-in .4s var(--ease);
+}
+@keyframes tb-in { from { opacity: 0; transform: translateY(.5rem); } }
+.tb-p {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.tb-num {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2.5rem;
+  background: var(--navy);
+  color: #fff;
+}
+.tb-num b { font-size: 8rem; font-weight: 800; line-height: .8; letter-spacing: -.06em; color: var(--green); }
+.tb-num span { margin-top: .75rem; color: rgba(226, 238, 252, .72); font-weight: 600; }
+.tb-body { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 2.5rem; }
+.tb-body .c-name { font-size: 2rem; }
+.tb-body .c-copy { margin: 0; font-size: 1.0625rem; max-width: 46ch; }
+.tb-body .c-price { margin-top: .75rem; }
+
+/* ==========================================================================
+   11. POSTER NUMERALS — the figure, huge and cropped by the edge
+   ========================================================================== */
+.o-poster .c {
+  min-height: 34rem;
+  overflow: hidden;
+  border-radius: var(--r);
+  padding: 2rem;
+  background: var(--band-tint);
+}
+.o-poster .c--growth { background: var(--tint-blue); }
+.o-poster .c--hero { background: var(--navy); }
+.o-poster .c-top { display: block; }
+.o-poster .c-num {
+  position: absolute;
+  right: -.06em;
+  top: -.2em;
+  margin: 0;
+  pointer-events: none;
+}
+.o-poster .c-num b {
+  font-size: 17rem;
+  line-height: 1;
+  letter-spacing: -.08em;
+  color: rgba(20, 60, 102, .1);
+}
+.o-poster .c-num span { display: none; }
+.o-poster .c--hero .c-num b { color: var(--green); font-size: 11.5rem; }
+.o-poster .c--hero .c-num { top: 0; }
+.o-poster .c-name {
+  position: relative;
+  font-size: 2.25rem;
+  margin-top: 13rem;
+}
+.o-poster .c-name::after {
+  content: "";
+  display: block;
+  inline-size: 2.5rem;
+  block-size: 3px;
+  margin-top: .875rem;
+  background: var(--navy);
+}
+.o-poster .c-copy { position: relative; }
+.o-poster .c--hero .c-name,
+.o-poster .c--hero .c-price strong { color: #fff; }
+.o-poster .c--hero .c-name::after { background: var(--green); }
+.o-poster .c--hero .c-copy,
+.o-poster .c--hero .c-price { color: rgba(226, 238, 252, .72); }
+.o-poster .c--hero .btn--solid { color: var(--navy); }
+
+/* ==========================================================================
+   12. EXPANDING COLUMNS — the one you point at opens up
+   ========================================================================== */
+.o-expand .cs { display: flex; gap: .75rem; height: 30rem; }
+.o-expand .c {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 2rem;
+  transition: flex-grow .55s var(--ease), background-color .3s ease;
+}
+.o-expand .c-top { display: flex; flex-direction: column; }
+.o-expand .c-num { flex-direction: column; gap: 0; margin-top: auto; }
+.o-expand .c-num b { font-size: 5rem; line-height: .9; letter-spacing: -.05em; }
+.o-expand .c-top { flex: 1; }
+.o-expand .c-body {
+  display: flex;
+  flex-direction: column;
+  width: 22rem;
+  max-height: 0;
+  opacity: 0;
+  transition: opacity .3s ease, max-height .55s var(--ease);
+}
+.o-expand .c-foot { padding-top: 1rem; }
+/* open: the hovered column, or Momentum while nothing is hovered */
+.o-expand .c:hover,
+.o-expand .cs:not(:hover) .c--hero { flex-grow: 2.4; background: var(--navy); border-color: var(--navy); }
+.o-expand .c:hover .c-body,
+.o-expand .cs:not(:hover) .c--hero .c-body { max-height: 20rem; opacity: 1; transition-delay: .15s; }
+.o-expand .c:hover .c-name,
+.o-expand .cs:not(:hover) .c--hero .c-name,
+.o-expand .c:hover .c-price strong,
+.o-expand .cs:not(:hover) .c--hero .c-price strong { color: #fff; }
+.o-expand .c:hover .c-num b,
+.o-expand .cs:not(:hover) .c--hero .c-num b { color: var(--green); }
+.o-expand .c:hover .c-copy,
+.o-expand .cs:not(:hover) .c--hero .c-copy,
+.o-expand .c:hover .c-price,
+.o-expand .cs:not(:hover) .c--hero .c-price,
+.o-expand .c:hover .c-num span,
+.o-expand .cs:not(:hover) .c--hero .c-num span { color: rgba(226, 238, 252, .72); }
+.o-expand .c:hover .c-num,
+.o-expand .cs:not(:hover) .c--hero .c-num { margin-top: 1rem; }
+.o-expand .c:hover .c-top,
+.o-expand .cs:not(:hover) .c--hero .c-top { flex: none; }
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 900px) {
+  .cp-top { position: static; }
+  .cp-top__in { flex-direction: column; align-items: flex-start; }
+  .cp-nav { justify-content: flex-start; }
+  .cs { grid-template-columns: minmax(0, 1fr); max-width: 30rem; }
+  .o-ledger .c { border-left: 0; border-top: 1px solid var(--border); padding: 1.75rem 0 1rem; }
+  .o-ledger .c:first-child { border-top: 0; }
+  .o-bento .cs { grid-template-columns: minmax(0, 1fr); grid-template-areas: "m" "s" "g"; }
+  .o-folder .cs { gap: 3.75rem; }
+  .o-rows .cs { max-width: none; }
+  .o-rows .c { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .o-rows .c-foot { align-items: flex-start; text-align: left; }
+  .tb-p { grid-template-columns: minmax(0, 1fr); }
+  .tb-l { padding: .625rem 1rem; }
+  .o-poster .c { min-height: 30rem; }
+  .o-expand .cs { flex-direction: column; height: auto; }
+  .o-expand .c { background: #fff; }
+  .o-expand .c-body,
+  .o-expand .c:hover .c-body { width: auto; max-height: none; opacity: 1; }
+}
+@media (max-width: 480px) {
+  .o-bento .c:not(.c--hero) .c-foot { flex-direction: column; align-items: flex-start; }
+  .o-bento .c--hero .c-num b { font-size: 6.5rem; }
+  .tb-row { display: grid; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .o-punch .c:hover, .o-hard .c:hover { transform: none; }
+  .o-expand .c, .o-expand .c-body, .o-stack .c::before, .o-stack .c::after { transition: none; }
+}

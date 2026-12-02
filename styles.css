@@ -1000,81 +1000,178 @@ a { color: inherit; }
 
 /* --------------------------------------------------------------------------
    11. PLANS, AND HOW TO USE THE HOURS
-   Three plans side by side, each with its mark, name, hours, the case for
-   it, and a footer with the price and the call. Momentum is the navy card
-   with a green corner. Under them, the two ways the hours get used, as a
+   Three plans as a staircase — each a step higher than the last — so the
+   row reads as the progress it sells. No marks or corner flags: each plan
+   is its step number and name, its hours set large over a twelve-cell
+   meter filled to match, the case for it, then the price and the call.
+   Momentum is the top step, in navy. Under them, the two ways the hours get used, as a
    white panel and a green one.
    -------------------------------------------------------------------------- */
 .mcs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.375rem;
+  gap: 1.25rem;
   align-items: stretch;
   width: 100%;
   margin-top: 1.25rem;
 }
+/* the staircase: bottoms aligned, each plan a step higher than the last */
+.mc:nth-child(1) { margin-top: 4rem; }
+.mc:nth-child(2) { margin-top: 2rem; }
+
 .mc {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 2.5rem 2.25rem 2.375rem;
+  padding: 1.75rem 1.875rem 1.875rem;
   border: 1px solid var(--border);
   border-radius: var(--r);
-  background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
+  background: #fff;
   transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .3s var(--ease);
 }
 .mc:hover {
   transform: translateY(-.3125rem);
-  border-color: var(--navy);
-  box-shadow: var(--shadow-card), 0 1.5rem 3.125rem rgba(20, 40, 80, .13);
+  border-color: rgba(20, 60, 102, .35);
+  box-shadow: 0 1.375rem 2.75rem rgba(20, 40, 80, .12);
 }
-.mc-icon { display: block; inline-size: 4.5rem; block-size: 3.5rem; margin-bottom: 1.375rem; }
-.mc-icon svg { inline-size: 100%; block-size: 100%; }
-.mc-name {
-  font-size: clamp(2.125rem, 3.2vw, 2.625rem);
+
+/* the step number and the name, on one hairline-ruled line */
+.mc-top {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.mc-step {
+  font-size: .75rem;
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: -.035em;
+  letter-spacing: .14em;
+  font-variant-numeric: tabular-nums;
+  color: var(--faint);
 }
-.mc-hrs { margin-top: .625rem; font-size: 1rem; font-weight: 700; color: var(--green-ink); }
-.mc-copy { flex: 1; margin-top: .875rem; font-size: var(--step-1); line-height: 1.6; color: var(--muted); }
+.mc-name {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* the hours, set large, with the unit stacked beside them */
+.mc-num {
+  display: flex;
+  align-items: flex-end;
+  gap: .75rem;
+  margin-top: 1.5rem;
+  color: var(--navy);
+}
+.mc-num b {
+  font-size: clamp(4rem, 6.4vw, 5.75rem);
+  font-weight: 800;
+  line-height: .8;
+  letter-spacing: -.06em;
+}
+.mc-num em { font-style: normal; font-weight: 700; letter-spacing: 0; color: var(--blue); }
+.mc-num span {
+  padding-bottom: .25rem;
+  font-size: .8125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* the meter: twelve cells, filled to the plan's hours */
+.mc-meter {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: .1875rem;
+  margin-top: 1.25rem;
+}
+.mc-meter i {
+  display: block;
+  block-size: .625rem;
+  background: var(--grey-soft);
+  transform-origin: bottom;
+}
+.mc-meter i.on { background: var(--navy); }
+.mc-meter i.more {
+  background: repeating-linear-gradient(135deg, var(--navy) 0 2px, transparent 2px 5px);
+}
+
+.mc-copy { flex: 1; margin-top: 1.375rem; font-size: var(--step-1); line-height: 1.6; color: var(--muted); }
 .mc-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
   margin-top: 1.75rem;
-  padding-top: 1.625rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--border);
 }
-.mc-price { font-size: 1.125rem; font-weight: 500; color: var(--muted); }
-.mc-price strong { font-size: 1.3125rem; font-weight: 800; letter-spacing: -.01em; color: var(--green-ink); }
-.mc .btn { margin-top: 1.25rem; }
+.mc-price { font-size: 1.0625rem; font-weight: 500; color: var(--muted); }
+.mc-price strong { font-weight: 800; color: var(--navy); }
 
-/* the outlined call on the light plans */
-.btn--ghost { background: #fff; border-color: var(--navy); color: var(--navy); }
-.btn--ghost:hover { background: var(--navy); color: #fff; }
+/* the call on the lighter plans is a line of type, not a box */
+.mc-go {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--navy);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 35% 2px;
+  background-position: 0 calc(100% - .5rem);
+  background-repeat: no-repeat;
+  transition: background-size .35s var(--ease), color .25s var(--ease);
+}
+.mc-go .icon { inline-size: .9375rem; block-size: .9375rem; transition: transform .3s var(--ease); }
+.mc-go:hover { color: var(--blue); background-size: 100% 2px; }
+.mc-go:hover .icon { transform: translateX(.25rem); }
 
-/* Momentum: navy, white type, the green kept for hours and price */
+/* Momentum: the top step, in navy, its meter in white */
 .mc--hero {
-  border-color: #0a2c4d;
-  background: linear-gradient(160deg, #143c66, #0a2c4d);
-  box-shadow: 0 1.625rem 3.5rem rgba(10, 30, 60, .26);
+  border-color: var(--navy);
+  background: var(--navy);
+  box-shadow: 0 1.5rem 3.25rem rgba(10, 30, 60, .24);
 }
-.mc--hero:hover { border-color: #0a2c4d; }
-.mc--hero .mc-name { color: #fff; }
-.mc--hero .mc-hrs { color: var(--green); }
-.mc--hero .mc-copy { color: #e3ecf6; }
-.mc--hero .mc-foot { border-top-color: rgba(255, 255, 255, .22); }
-.mc--hero .mc-price { color: #dbe6f3; }
-.mc--hero .mc-price strong { color: var(--green); }
-.mc-corner {
-  position: absolute;
-  top: 0;
-  right: 0;
-  inline-size: 5.75rem;
-  block-size: 5.75rem;
-  background: var(--green);
-  clip-path: polygon(0 0, 100% 0, 100% 100%);
+.mc--hero:hover { border-color: var(--navy); box-shadow: 0 1.75rem 3.5rem rgba(10, 30, 60, .3); }
+.mc--hero .mc-top,
+.mc--hero .mc-foot { border-color: rgba(255, 255, 255, .18); }
+.mc--hero .mc-step { color: rgba(226, 238, 252, .6); }
+.mc--hero .mc-name,
+.mc--hero .mc-num { color: #fff; }
+.mc--hero .mc-num em { color: var(--green); }
+.mc--hero .mc-num span,
+.mc--hero .mc-copy,
+.mc--hero .mc-price { color: rgba(226, 238, 252, .8); }
+.mc--hero .mc-price strong { color: #fff; }
+.mc--hero .mc-meter i { background: rgba(255, 255, 255, .14); }
+.mc--hero .mc-meter i.on { background: #fff; }
+.mc--hero .mc-meter i.more { background: repeating-linear-gradient(135deg, #fff 0 2px, transparent 2px 5px); }
+
+/* the meters fill cell by cell when the plans come into view */
+@media (prefers-reduced-motion: no-preference) {
+  [data-anim="on"] .mcs.is-revealed .mc-meter i.on,
+  [data-anim="on"] .mcs.is-revealed .mc-meter i.more { animation: mc-fill .4s var(--ease) backwards; }
+  [data-anim="on"] .mcs.is-revealed .mc-meter i:nth-child(1) { animation-delay: 0.42s; }
+  [data-anim="on"] .mcs.is-revealed .mc-meter i:nth-child(2) { animation-delay: 0.49s; }
+  [data-anim="on"] .mcs.is-revealed .mc-meter i:nth-child(3) { animation-delay: 0.56s; }
+  [data-anim="on"] .mcs.is-revealed .mc-meter i:nth-child(4) { animation-delay: 0.63s; }
+  [data-anim="on"] .mcs.is-revealed .mc-meter i:nth-child(5) { animation-delay: 0.70s; }
+  [data-anim="on"] .mcs.is-revealed .mc-meter i:nth-child(6) { animation-delay: 0.77s; }
+  [data-anim="on"] .mcs.is-revealed .mc-meter i:nth-child(7) { animation-delay: 0.84s; }
+  [data-anim="on"] .mcs.is-revealed .mc-meter i:nth-child(8) { animation-delay: 0.91s; }
+  [data-anim="on"] .mcs.is-revealed .mc-meter i:nth-child(9) { animation-delay: 0.98s; }
+  [data-anim="on"] .mcs.is-revealed .mc-meter i:nth-child(10) { animation-delay: 1.05s; }
+  [data-anim="on"] .mcs.is-revealed .mc-meter i:nth-child(11) { animation-delay: 1.12s; }
+  [data-anim="on"] .mcs.is-revealed .mc-meter i:nth-child(12) { animation-delay: 1.19s; }
 }
+@keyframes mc-fill { from { transform: scaleY(0); opacity: 0; } }
 
 .plans-note { max-width: 47.5rem; margin-top: 1rem; font-size: var(--step-0); line-height: 1.6; color: var(--muted); }
 
@@ -1199,6 +1296,8 @@ a { color: inherit; }
   .more-split .ticker { order: 2; max-width: 34rem; }
 
   .mcs { grid-template-columns: minmax(0, 1fr); max-width: 28.75rem; gap: 1.125rem; }
+  .mc:nth-child(1),
+  .mc:nth-child(2) { margin-top: 0; }
   .uses { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -1207,8 +1306,7 @@ a { color: inherit; }
   .btn-row { width: 100%; }
   .btn-row .btn { flex: 1 1 100%; }
   .mc .btn { width: 100%; }
-  .mc { padding: 1.875rem 1.5rem 1.75rem; }
-  .mc-corner { inline-size: 4.5rem; block-size: 4.5rem; }
+  .mc { padding: 1.5rem 1.375rem 1.625rem; }
   .use { padding: 1.75rem 1.5rem 1.625rem; }
 }
 

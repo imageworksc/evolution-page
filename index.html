@@ -57,8 +57,8 @@
 <!-- The stylesheet first; the font is preloaded so the headline paints in the
      right face; the script runs in the head on purpose — see app.js. -->
 <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612021553">
-<script src="app.js?v=202612021553"></script>
+<link rel="stylesheet" href="styles.css?v=202612021559">
+<script src="app.js?v=202612021559"></script>
 </head>
 <body>
 
@@ -213,32 +213,33 @@
       <h2 class="sec-title sec-title--wide reveal" id="plans-title">Pick the level of progress you want.</h2>
       <p class="lead reveal">Every plan is improvement-first — not break-fix maintenance. The more hours, the more we move each month.</p>
 
+      <!-- Three steps up: each plan sits a step higher than the last, with its
+           hours set large over a twelve-cell meter that fills to match. -->
       <div class="mcs reveal">
         <article class="mc">
-          <span class="mc-icon" aria-hidden="true"><svg viewBox="0 0 72 56"><path d="M36 30 68 43 36 56 4 43Z" fill="#80c34a"/><path d="M36 17 68 30 36 43 4 30Z" fill="#143c66"/><path d="M36 3 67 16 36 29 5 16Z" fill="#fff" stroke="#9db3cb" stroke-width="2" stroke-linejoin="round"/></svg></span>
-          <h3 class="mc-name">Starter</h3>
-          <p class="mc-hrs">3 hours a month</p>
+          <div class="mc-top"><span class="mc-step">01</span><h3 class="mc-name">Starter</h3></div>
+          <p class="mc-num"><b>3</b><span>hours<br>a month</span></p>
+          <div class="mc-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <p class="mc-copy">A few focused improvements a month, from your requests or ours — page tweaks, copy, look and feel, usability, and conversion.</p>
           <div class="mc-foot">
             <p class="mc-price">Starts at <strong>$525/mo</strong></p>
-            <a class="btn btn--ghost" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="mc-go" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
         <article class="mc">
-          <span class="mc-icon" aria-hidden="true"><svg viewBox="0 0 72 56"><path d="M2 34 20 28V56H2Z" fill="#b9c9dc"/><path d="M27 24 45 17V56H27Z" fill="#8fa8c4"/><path d="M52 12 70 4V56H52Z" fill="#80c34a"/></svg></span>
-          <h3 class="mc-name">Growth</h3>
-          <p class="mc-hrs">7 hours a month</p>
+          <div class="mc-top"><span class="mc-step">02</span><h3 class="mc-name">Growth</h3></div>
+          <p class="mc-num"><b>7</b><span>hours<br>a month</span></p>
+          <div class="mc-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
           <p class="mc-copy">Enough to properly take on a full page each month — improved, optimized, and ready to perform.</p>
           <div class="mc-foot">
             <p class="mc-price">Pricing on a <strong>quick call</strong></p>
-            <a class="btn btn--ghost" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="mc-go" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
         <article class="mc mc--hero">
-          <span class="mc-corner" aria-hidden="true"></span>
-          <span class="mc-icon" aria-hidden="true"><svg viewBox="0 0 72 56"><path d="M4 8H18L36 28 18 48H4L22 28Z" fill="#8fb0cf"/><path d="M32 8H46L64 28 46 48H32L50 28Z" fill="#dbe6f3"/></svg></span>
-          <h3 class="mc-name">Momentum</h3>
-          <p class="mc-hrs">10+ hours a month</p>
+          <div class="mc-top"><span class="mc-step">03</span><h3 class="mc-name">Momentum</h3></div>
+          <p class="mc-num"><b>10<em>+</em></b><span>hours<br>a month</span></p>
+          <div class="mc-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="more"></i><i class="more"></i></div>
           <p class="mc-copy">Real room to do great work on every page you add or improve — the level where Evolution really moves.</p>
           <div class="mc-foot">
             <p class="mc-price">Pricing on a <strong>quick call</strong></p>

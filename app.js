@@ -1,8 +1,7 @@
 /* ==========================================================================
    ImageWorks Creative — Website Support & Evolution
-   Behaviour for the page. Two jobs, each its own function:
+   Behaviour for the page:
      1. setupReveals   — the scroll-triggered entrances (.reveal)
-     2. setupTicker    — the looping changelog on the deep band
    plus the one line that runs before the body is parsed (see below).
    Nothing here writes a style attribute: every state is a class.
 
@@ -65,27 +64,8 @@
     revealRemainder();
   }
 
-  /* ------------------------------------------------------------------
-     2. The changelog loops. The list is doubled once so the second half
-     can take over as the first scrolls out, and the keyframe travels
-     exactly -50%. With reduced motion the list stands still as a
-     scrollable strip, so it is left as a single copy.
-     ------------------------------------------------------------------ */
-  function setupTicker() {
-    const list = document.getElementById('ticker');
-    if (!list || list.dataset.looped || reduced.matches) return;
-
-    for (const row of [...list.children]) {
-      const copy = row.cloneNode(true);
-      copy.setAttribute('aria-hidden', 'true');
-      list.appendChild(copy);
-    }
-    list.dataset.looped = 'true';
-  }
-
   function init() {
     setupReveals();
-    setupTicker();
   }
 
   if (document.readyState === 'loading') {

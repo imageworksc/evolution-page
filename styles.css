@@ -696,15 +696,16 @@ a { color: inherit; }
 
 /* --------------------------------------------------------------------------
    9. NEVER DONE
-   The deep band is copy only: the heading on the left, its two paragraphs
-   on the right.
+   The deep band is copy only: the heading, two lines on desktop, with its
+   two paragraphs underneath.
    -------------------------------------------------------------------------- */
 .nf-split {
-  display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  gap: clamp(1.5rem, 5vw, 4.5rem);
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
 }
+.nf-split .sec-title { max-width: none; }
 .nf-copy {
   display: flex;
   flex-direction: column;
@@ -1227,7 +1228,6 @@ a { color: inherit; }
   .cw-hero { grid-template-columns: minmax(0, 1fr); }
   .mb { margin-inline: 0; }
 
-  .nf-split { grid-template-columns: minmax(0, 1fr); }
   .more-split { grid-template-columns: minmax(0, 1fr); }
   .more-split .ticker { order: 2; max-width: 34rem; }
 

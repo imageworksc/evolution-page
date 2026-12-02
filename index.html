@@ -57,8 +57,8 @@
 <!-- The stylesheet first; the font is preloaded so the headline paints in the
      right face; the script runs in the head on purpose — see app.js. -->
 <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612021559">
-<script src="app.js?v=202612021559"></script>
+<link rel="stylesheet" href="styles.css?v=202612021607">
+<script src="app.js?v=202612021607"></script>
 </head>
 <body>
 
@@ -78,6 +78,18 @@
     <symbol id="i-evolve" viewBox="0 0 24 24">
       <polyline points="3.5 17.5 9.5 11.5 13.5 15.5 20.5 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
       <polyline points="15.5 8 20.5 8 20.5 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- One mark per plan, same recipe: rising from one bar, to three, to
+         a forward push. -->
+    <symbol id="i-starter" viewBox="0 0 24 24">
+      <path d="M4 19.5h16M10.25 19.5v-5.5h3.5v5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 10.5V4.5M9.5 7 12 4.5 14.5 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-growth" viewBox="0 0 24 24">
+      <path d="M4 19.5h16M6 19.5v-4h3.5v4M10.25 19.5v-7.5h3.5v7.5M14.5 19.5V8.5H18v11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-momentum" viewBox="0 0 24 24">
+      <path d="M5 6.5 10.5 12 5 17.5M12.5 6.5 18 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
   </defs>
 </svg>
@@ -208,38 +220,37 @@
   </section>
 
   <!-- 4 · PLANS ------------------------------------------------------------- -->
-  <section class="band" id="plans" aria-labelledby="plans-title">
+  <section class="band band--glass" id="plans" aria-labelledby="plans-title">
     <div class="wrap stack">
       <h2 class="sec-title sec-title--wide reveal" id="plans-title">Pick the level of progress you want.</h2>
       <p class="lead reveal">Every plan is improvement-first — not break-fix maintenance. The more hours, the more we move each month.</p>
 
-      <!-- Three steps up: each plan sits a step higher than the last, with its
-           hours set large over a twelve-cell meter that fills to match. -->
+      <!-- Three panes of glass over the brand's colour, all one height. -->
       <div class="mcs reveal">
         <article class="mc">
-          <div class="mc-top"><span class="mc-step">01</span><h3 class="mc-name">Starter</h3></div>
-          <p class="mc-num"><b>3</b><span>hours<br>a month</span></p>
-          <div class="mc-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="mc-icon" aria-hidden="true"><svg><use href="#i-starter"/></svg></span>
+          <h3 class="mc-name">Starter</h3>
+          <p class="mc-hrs">3 hours a month</p>
           <p class="mc-copy">A few focused improvements a month, from your requests or ours — page tweaks, copy, look and feel, usability, and conversion.</p>
           <div class="mc-foot">
             <p class="mc-price">Starts at <strong>$525/mo</strong></p>
-            <a class="mc-go" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--glass" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
         <article class="mc">
-          <div class="mc-top"><span class="mc-step">02</span><h3 class="mc-name">Growth</h3></div>
-          <p class="mc-num"><b>7</b><span>hours<br>a month</span></p>
-          <div class="mc-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="mc-icon" aria-hidden="true"><svg><use href="#i-growth"/></svg></span>
+          <h3 class="mc-name">Growth</h3>
+          <p class="mc-hrs">7 hours a month</p>
           <p class="mc-copy">Enough to properly take on a full page each month — improved, optimized, and ready to perform.</p>
           <div class="mc-foot">
             <p class="mc-price">Pricing on a <strong>quick call</strong></p>
-            <a class="mc-go" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--glass" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
         <article class="mc mc--hero">
-          <div class="mc-top"><span class="mc-step">03</span><h3 class="mc-name">Momentum</h3></div>
-          <p class="mc-num"><b>10<em>+</em></b><span>hours<br>a month</span></p>
-          <div class="mc-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="more"></i><i class="more"></i></div>
+          <span class="mc-icon" aria-hidden="true"><svg><use href="#i-momentum"/></svg></span>
+          <h3 class="mc-name">Momentum</h3>
+          <p class="mc-hrs">10+ hours a month</p>
           <p class="mc-copy">Real room to do great work on every page you add or improve — the level where Evolution really moves.</p>
           <div class="mc-foot">
             <p class="mc-price">Pricing on a <strong>quick call</strong></p>

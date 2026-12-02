@@ -155,8 +155,6 @@
 .c-list { display: grid; gap: .625rem; margin: 1.5rem 0 2rem; }
 .o-ticket .c-foot { padding: 1.5rem 2rem 2rem; }
 .o-ticket .c .btn { inline-size: 100%; margin-top: 1rem; }
-.btn--navy { background: var(--navy); border-color: var(--navy); color: #fff; }
-.btn--navy:hover { background: var(--blue); border-color: var(--blue); }
 .o-ticket .c--hero .c-tab { border-bottom-color: rgba(255, 255, 255, .14); }
 .o-ticket .c--hero .c-tab em { color: rgba(226, 238, 252, .6); }
 
@@ -453,16 +451,16 @@
 .f-fig span { font-size: .9375rem; color: rgba(255, 255, 255, .88); }
 .f-price { margin-top: .25rem; color: rgba(255, 255, 255, .88); font-size: .9375rem; }
 .f-price strong { color: #fff; }
-/* the call: the IWC solid button, green on the blue tops, navy on the green */
 .f-btn {
   inline-size: 100%;
   margin-top: 1.75rem;
-  background: var(--green);
-  border-color: var(--green);
+  border-radius: .375rem;
+  background: var(--c1);
+  border-color: var(--c1);
   color: #fff;
+  font-size: 1rem;
 }
-.f-btn:hover { filter: brightness(1.05); }
-.f--momentum .f-btn { background: var(--navy); border-color: var(--navy); }
+.f-btn:hover { background: var(--navy); border-color: var(--navy); }
 .f-list { display: grid; gap: 1.125rem; padding: 1.5rem 2rem 2.25rem; }
 
 /* ==========================================================================

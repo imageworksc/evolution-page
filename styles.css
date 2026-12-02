@@ -14,7 +14,7 @@
      7. Hero
      8. The hero figure
      9. Never done
-    10. Always more
+    10. Always more — the timeline and the list
     11. Plans, and how to use the hours
     12. Closing CTA
     13. Reveal and shared keyframes
@@ -762,29 +762,201 @@ a { color: inherit; }
 
 /* --------------------------------------------------------------------------
    10. ALWAYS MORE — There's always more to do
-   The list of what there always is to do — hairline rows, each led by a
-   green tick in a white disc — beside a checklist that never runs out: three
-   done, one waiting, and one more always being added. On first read the
-   ticks pop down the list and the checklist fills in; after that the item
-   being added keeps pulsing.
+   A split on white: the changelog timeline on the left, and on the right the
+   heading over an open list — hairline rows, each led by a green tick in a
+   tinted disc — with the call underneath. On narrow screens the copy comes
+   first and the timeline follows.
    -------------------------------------------------------------------------- */
-.am-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, .7fr);
-  gap: clamp(2rem, 5vw, 4rem);
+/* ---- the timeline: a month of changes rolling past ---- */
+.ticker { width: 100%; }
+.ticker-frame {
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: var(--r);
+  background: rgba(255, 255, 255, .04);
+  box-shadow: 0 1.25rem 3.125rem rgba(0, 0, 0, .22);
+  overflow: hidden;
+}
+.ticker-head {
+  display: flex;
   align-items: center;
-  width: 100%;
-  margin-top: .625rem;
+  gap: .625rem;
+  padding: .8125rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+  font-size: .6875rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(226, 238, 252, .78);
+}
+.ticker-head__r {
+  margin-left: auto;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: none;
+  color: rgba(226, 238, 252, .55);
+}
+.ticker-live {
+  inline-size: .5rem;
+  block-size: .5rem;
+  border-radius: 50%;
+  background: var(--green);
+  animation: live-pulse 2.4s ease-out infinite;
+}
+@keyframes live-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(128, 195, 74, .55); }
+  70%  { box-shadow: 0 0 0 .4375rem rgba(128, 195, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(128, 195, 74, 0); }
 }
 
-.checks { width: 100%; }
+/* The list is doubled by the script and travels exactly half its height, so
+   the loop closes without a jump. */
+.ticker-view {
+  position: relative;
+  height: 21rem;
+  overflow: hidden;
+  mask-image: linear-gradient(180deg, transparent 0, #000 10%, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 10%, #000 88%, transparent 100%);
+}
+.ticker-list { animation: tick-scroll 44s linear infinite; }
+.ticker:hover .ticker-list,
+.ticker:focus-within .ticker-list { animation-play-state: paused; }
+@keyframes tick-scroll {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+
+.t-row {
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr) auto;
+  gap: .875rem;
+  align-items: center;
+  padding: .875rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  transition: background-color .3s var(--ease);
+}
+.t-row:hover { background: rgba(255, 255, 255, .05); }
+.t-time {
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: rgba(226, 238, 252, .55);
+  font-variant-numeric: tabular-nums;
+}
+.t-act {
+  display: flex;
+  align-items: center;
+  gap: .4375rem;
+  min-width: 0;
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #eef4fb;
+}
+.t-act svg { flex: none; inline-size: .875rem; block-size: .875rem; color: #ff9b6b; }
+.t-tag {
+  font-size: .65625rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  padding: .25rem .5625rem;
+  border-radius: 999px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.t-fix  { color: #ffb08a; border-color: rgba(255, 176, 138, .45); }
+.t-seo  { color: #9fd7ff; border-color: rgba(159, 215, 255, .45); }
+.t-con  { color: #b6ecff; border-color: rgba(182, 236, 255, .4); }
+.t-lau  { color: #b8e893; border-color: rgba(184, 232, 147, .5); }
+.t-des  { color: #e4c9ff; border-color: rgba(228, 201, 255, .45); }
+.t-int  { color: #ffd88a; border-color: rgba(255, 216, 138, .45); }
+.t-ins  { color: #a5f0c9; border-color: rgba(165, 240, 201, .45); }
+.t-heat { color: #ff9b6b; border-color: rgba(255, 155, 107, .5); }
+
+/* On a light band the timeline sheds its frame and becomes an open
+   timeline: a rail down the left with a dot for every change, navy text,
+   and the tags in light tints. Its top and bottom still fade, so the rows
+   seem to come from and go into the page. The dot of the row under the
+   cursor fills green. */
+.ticker--open .ticker-frame {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.ticker--open .ticker-head {
+  padding: 0 0 .875rem;
+  border-bottom: 0;
+  color: var(--navy);
+}
+.ticker--open .ticker-head__r { color: var(--faint); }
+.ticker--open .ticker-view { height: 17rem; }
+.ticker--open .ticker-list { animation-duration: 26s; }
+
+/* the rail */
+.ticker--open .ticker-view::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: .3125rem;
+  inline-size: 2px;
+  background: var(--border);
+}
+.ticker--open .t-row {
+  position: relative;
+  grid-template-columns: 4.75rem minmax(0, 1fr) auto;
+  padding: .9375rem 0 .9375rem 1.75rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+.ticker--open .t-row:hover { background: none; }
+/* the dot on the rail */
+.ticker--open .t-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  inline-size: .75rem;
+  block-size: .75rem;
+  margin-top: -.375rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--green);
+  transition: background-color .3s var(--ease), transform .3s var(--ease);
+}
+.ticker--open .t-row:hover::before { background: var(--green); transform: scale(1.25); }
+.ticker--open .t-time { color: var(--faint); }
+.ticker--open .t-act { color: var(--navy); }
+.ticker--open .t-tag { border: 0; }
+.ticker--open .t-con  { color: var(--blue); background: var(--tint-blue); }
+.ticker--open .t-lau  { color: var(--green-ink); background: var(--tint-green); }
+.ticker--open .t-ins  { color: #1f7f55; background: #e2f4ea; }
+.ticker--open .t-des  { color: #7046b3; background: #efe8fa; }
+.ticker--open .t-fix  { color: #b9582a; background: #fcece3; }
+
+/* ---- the split and the list ---- */
+.more-split {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.more-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.125rem;
+}
+
+.checks { width: 100%; margin-top: .375rem; }
 .checks li {
   position: relative;
-  padding: 1rem 0 1rem 2.5rem;
+  padding: .875rem 0 .875rem 2.5rem;
   border-top: 1px solid rgba(20, 60, 102, .12);
   font-size: var(--step-1);
-  line-height: 1.6;
-  color: var(--ink);
+  line-height: 1.55;
+  color: var(--muted);
 }
 .checks li:last-child { border-bottom: 1px solid rgba(20, 60, 102, .12); }
 .checks strong { color: var(--navy); font-weight: 700; }
@@ -793,18 +965,18 @@ a { color: inherit; }
   content: '';
   position: absolute;
   left: 0;
-  top: 1.0625rem;
+  top: .9375rem;
   inline-size: 1.5rem;
   block-size: 1.5rem;
   border-radius: 50%;
-  background: #fff;
+  background: var(--tint-green);
 }
 /* the tick */
 .checks li::after {
   content: '';
   position: absolute;
   left: .5rem;
-  top: 1.5rem;
+  top: 1.375rem;
   inline-size: .5625rem;
   block-size: .3125rem;
   border-left: 2px solid var(--green-ink);
@@ -812,13 +984,10 @@ a { color: inherit; }
   transform: rotate(-45deg);
 }
 
-.am-art { width: 100%; max-width: 17.5rem; margin-inline: auto; }
-.am-art svg { width: 100%; height: auto; overflow: visible; }
-.am-item { transform-box: fill-box; transform-origin: center; }
-
 .more-cta { align-items: center; gap: .75rem 1.25rem; }
 .more-cta p { font-size: var(--step-0); line-height: 1.5; color: var(--muted); }
 
+/* the ticks pop in one after another the first time the list is read */
 @media (prefers-reduced-motion: no-preference) {
   [data-anim="on"] .checks.is-revealed li::before { animation: mark-in .5s var(--ease) backwards; }
   [data-anim="on"] .checks.is-revealed li:nth-child(1)::before { animation-delay: .15s; }
@@ -827,19 +996,6 @@ a { color: inherit; }
   [data-anim="on"] .checks.is-revealed li:nth-child(4)::before { animation-delay: .45s; }
   [data-anim="on"] .checks.is-revealed li:nth-child(5)::before { animation-delay: .55s; }
   [data-anim="on"] .checks.is-revealed li:nth-child(6)::before { animation-delay: .65s; }
-
-  [data-anim="on"] .am-art.is-revealed .am-item { animation: card-rise .5s var(--ease) backwards; }
-  [data-anim="on"] .am-art.is-revealed .am-item:nth-of-type(1) { animation-delay: .2s; }
-  [data-anim="on"] .am-art.is-revealed .am-item:nth-of-type(2) { animation-delay: .35s; }
-  [data-anim="on"] .am-art.is-revealed .am-item:nth-of-type(3) { animation-delay: .5s; }
-  [data-anim="on"] .am-art.is-revealed .am-item:nth-of-type(4) { animation-delay: .65s; }
-  [data-anim="on"] .am-art.is-revealed .am-item--add {
-    animation: card-rise .5s var(--ease) .8s backwards, am-pulse 2.4s ease-in-out 1.6s infinite;
-  }
-}
-@keyframes am-pulse {
-  0%, 100% { opacity: 1; transform: none; }
-  50%      { opacity: .55; transform: translateY(-2px); }
 }
 
 /* --------------------------------------------------------------------------
@@ -1014,8 +1170,8 @@ a { color: inherit; }
 
   .nd-split { grid-template-columns: minmax(0, 1fr); }
   .nd-art { max-width: 27.5rem; }
-  .am-split { grid-template-columns: minmax(0, 1fr); }
-  .am-art { max-width: 12.5rem; margin-inline: 0; }
+  .more-split { grid-template-columns: minmax(0, 1fr); }
+  .more-split .ticker { order: 2; max-width: 34rem; }
 
   .mcs { grid-template-columns: minmax(0, 1fr); max-width: 28.75rem; gap: 1.125rem; }
   .uses { grid-template-columns: minmax(0, 1fr); }
@@ -1038,6 +1194,13 @@ a { color: inherit; }
     font-size: var(--step-3);
     max-width: 23ch;
   }
+}
+
+/* ≤ 480 — the timeline rows tighten */
+@media (max-width: 480px) {
+  .t-row { grid-template-columns: 4.25rem minmax(0, 1fr) auto; gap: .625rem; }
+  .t-act { font-size: .875rem; }
+  .ticker-head__r { display: none; }
 }
 
 /* ≤ 380 — a button label may wrap and the fixed height becomes a floor, so
@@ -1065,6 +1228,15 @@ a { color: inherit; }
     scroll-behavior: auto !important;
   }
   [data-anim="on"] .reveal { opacity: 1; transform: none; }
+
+  /* The blanket rule would snap the timeline to its end frame, so stop it
+     outright and hand the list to the reader as a scrollable strip. */
+  .ticker-list { animation: none !important; transform: none !important; }
+  .ticker-view {
+    overflow-y: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
 
   /* the lifts under the cursor are dropped */
   .mb-t:hover,

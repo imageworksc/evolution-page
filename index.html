@@ -57,8 +57,8 @@
 <!-- The stylesheet first; the font is preloaded so the headline paints in the
      right face; the script runs in the head on purpose — see app.js. -->
 <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612021545">
-<script src="app.js?v=202612021545"></script>
+<link rel="stylesheet" href="styles.css?v=202612021549">
+<script src="app.js?v=202612021549"></script>
 </head>
 <body>
 
@@ -155,13 +155,32 @@
   </section>
 
   <!-- 3 · ALWAYS MORE ----------------------------------------------------- -->
-  <section class="band band--tint" id="always-more" aria-labelledby="more-title">
-    <div class="wrap stack">
-      <h2 class="sec-title reveal" id="more-title">There's always more to do.</h2>
+  <section class="band" id="always-more" aria-labelledby="more-title">
+    <!-- A month of changes to one site rolls past on the left; the list of
+         what there always is to do holds the right. -->
+    <div class="wrap more-split">
+      <div class="ticker ticker--open reveal" role="log" aria-live="off" aria-label="Recent website changes">
+        <div class="ticker-frame">
+          <div class="ticker-head">
+            <span class="ticker-live" aria-hidden="true"></span>
+            <span>Recent changes</span>
+            <span class="ticker-head__r">This month</span>
+          </div>
+          <div class="ticker-view">
+            <ul class="ticker-list" id="ticker">
+              <li class="t-row"><span class="t-time">just now</span><span class="t-act">New blog post published</span><span class="t-tag t-con">Content</span></li>
+              <li class="t-row"><span class="t-time">2h ago</span><span class="t-act">New product page launched</span><span class="t-tag t-lau">Launch</span></li>
+              <li class="t-row"><span class="t-time">yesterday</span><span class="t-act">Service page optimized</span><span class="t-tag t-ins">Convert</span></li>
+              <li class="t-row"><span class="t-time">2d ago</span><span class="t-act">Homepage images refreshed</span><span class="t-tag t-des">Design</span></li>
+              <li class="t-row"><span class="t-time">3d ago</span><span class="t-act">Main menu restructured</span><span class="t-tag t-des">Design</span></li>
+              <li class="t-row"><span class="t-time">5d ago</span><span class="t-act">Page speed improved</span><span class="t-tag t-fix">Speed</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
-      <!-- The list beside a checklist that never runs out: three done, one
-           waiting, and one more always being added. -->
-      <div class="am-split">
+      <div class="more-copy">
+        <h2 class="sec-title reveal" id="more-title">There's always more to do.</h2>
         <ul class="checks reveal">
           <li><strong>New content to add</strong> so you keep ranking.</li>
           <li><strong>New pages to add</strong> that expand your brand and presence.</li>
@@ -170,22 +189,10 @@
           <li><strong>Navigation and menu structure</strong> to rethink as the site grows.</li>
           <li><strong>Design, UX, and performance</strong> to sharpen over time.</li>
         </ul>
-        <div class="am-art reveal">
-          <svg viewBox="0 0 300 336" role="img" aria-label="A checklist with several items checked off and more still being added.">
-            <rect x="48" y="12" width="224" height="296" rx="20" fill="#c6d9ee"/>
-            <rect x="28" y="28" width="224" height="296" rx="20" fill="#fff" stroke="#143c66" stroke-width="2.5"/>
-            <g class="am-item am-item--done"><circle cx="74" cy="74" r="14" fill="#80c34a"/><path class="am-tick" d="M67.5,74.5 l4.5,4.8 l8.5,-9.6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="102" y="67" width="112" height="14" rx="7" fill="#143c66"/></g>
-            <g class="am-item am-item--done"><circle cx="74" cy="122" r="14" fill="#80c34a"/><path class="am-tick" d="M67.5,122.5 l4.5,4.8 l8.5,-9.6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="102" y="115" width="128" height="14" rx="7" fill="#143c66"/></g>
-            <g class="am-item am-item--done"><circle cx="74" cy="170" r="14" fill="#80c34a"/><path class="am-tick" d="M67.5,170.5 l4.5,4.8 l8.5,-9.6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="102" y="163" width="96" height="14" rx="7" fill="#143c66"/></g>
-            <g class="am-item"><circle cx="74" cy="218" r="12.5" fill="#fff" stroke="#9db3cb" stroke-width="3"/><rect x="102" y="211" width="118" height="14" rx="7" fill="#c3d3e6"/></g>
-            <g class="am-item am-item--add"><circle cx="74" cy="266" r="12.5" fill="#e8f5d6" stroke="#5c9a2e" stroke-width="2.5" stroke-dasharray="5 4"/><path d="M74,260 v12 M68,266 h12" stroke="#5c9a2e" stroke-width="2.6" stroke-linecap="round"/><rect x="102" y="259" width="100" height="14" rx="7" fill="#e8f5d6" stroke="#5c9a2e" stroke-width="2" stroke-dasharray="5 4"/></g>
-          </svg>
+        <div class="btn-row more-cta reveal mt-12">
+          <a class="btn btn--solid" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call to Discuss<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p>We'll help you prioritize what moves the needle first.</p>
         </div>
-      </div>
-
-      <div class="btn-row more-cta reveal mt-12">
-        <a class="btn btn--solid" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book a Call to Discuss<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <p>We'll help you prioritize what moves the needle first.</p>
       </div>
     </div>
   </section>

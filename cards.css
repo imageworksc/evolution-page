@@ -435,3 +435,64 @@
   .odo-c, .o-odo .c:hover .odo-c, .c-tape__run { animation: none; }
   .o-ticket .c:hover, .o-pass .c:hover, .o-fan .c:hover, .o-sticker .c:hover .c-num { transform: none; }
 }
+
+/* ==========================================================================
+   11. COLOUR GLOW — soft corners, a wash of brand colour, a white pill
+   ========================================================================== */
+.o-glow .cs {
+  gap: 1.25rem;
+  padding: 1.25rem;
+  background: var(--band-tint);
+  border-radius: 2.25rem;
+}
+.o-glow .c {
+  min-block-size: 30rem;
+  padding: 2.75rem 2.5rem 2.5rem;
+  border-radius: 1.75rem;
+  overflow: hidden;
+  color: #fff;
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+.o-glow .c:hover { transform: translateY(-.375rem); box-shadow: 0 1.5rem 3rem rgba(20, 60, 102, .25); }
+/* each card: a deep corner top-left, a brighter wash through the middle and
+   a pale light low on the right, like the reference */
+.o-glow .c--starter {
+  background:
+    radial-gradient(60% 45% at 85% 95%, rgba(200, 225, 250, .85), transparent 70%),
+    radial-gradient(90% 70% at 100% 30%, #3d8ad6 0%, transparent 70%),
+    linear-gradient(160deg, #143c66 0%, #1a5a9e 55%, #2f7cc8 100%);
+}
+.o-glow .c--growth {
+  background:
+    radial-gradient(60% 45% at 85% 95%, rgba(214, 240, 190, .9), transparent 70%),
+    radial-gradient(80% 65% at 95% 60%, #6fb84a 0%, transparent 70%),
+    linear-gradient(160deg, #143c66 0%, #1266b5 60%, #3f8fc0 100%);
+}
+.o-glow .c--momentum {
+  background:
+    radial-gradient(60% 45% at 85% 95%, rgba(236, 247, 200, .95), transparent 70%),
+    radial-gradient(85% 70% at 100% 55%, #80c34a 0%, transparent 70%),
+    linear-gradient(160deg, #0f2f52 0%, #143c66 40%, #2f7a5a 80%, #80c34a 100%);
+}
+.o-glow .c-name { color: #fff; font-size: 2.5rem; font-weight: 700; letter-spacing: -.02em; }
+.o-glow .c-num { color: #fff; margin-top: .75rem; }
+.o-glow .c-num b { font-size: 1.25rem; font-weight: 700; }
+.o-glow .c-num span { color: rgba(255, 255, 255, .8); font-size: 1rem; font-weight: 500; }
+.o-glow .c-copy { color: rgba(255, 255, 255, .92); font-size: 1.1875rem; line-height: 1.5; }
+.o-glow .c-price { color: rgba(255, 255, 255, .85); }
+.o-glow .c-price strong { color: #fff; }
+.btn--pill {
+  inline-size: 100%;
+  height: 3.75rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font-weight: 600;
+}
+.btn--pill:hover { background: var(--navy); color: #fff; box-shadow: 0 .75rem 1.5rem rgba(10, 30, 60, .3); }
+.o-glow .c .btn { margin-top: 1.25rem; }
+@media (max-width: 900px) {
+  .o-glow .cs { padding: .75rem; border-radius: 1.75rem; }
+  .o-glow .c { min-block-size: 26rem; padding: 2.25rem 1.75rem 1.75rem; }
+  .o-glow .c-name { font-size: 2rem; }
+}

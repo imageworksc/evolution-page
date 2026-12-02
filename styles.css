@@ -698,8 +698,8 @@ a { color: inherit; }
    9. NEVER DONE, AND THE CHANGELOG
    The deep band is copy only: the heading on the left, its two paragraphs
    on the right. The changelog — a month of changes to one site rolling past
-   behind a frame — now sits in the next section, on a navy panel of its
-   own. Pointing at it stops the roll.
+   behind a frame — now sits in the next section as an open timeline.
+   Pointing at it stops the roll.
    -------------------------------------------------------------------------- */
 .nf-split {
   display: grid;
@@ -822,22 +822,73 @@ a { color: inherit; }
 .t-ins  { color: #a5f0c9; border-color: rgba(165, 240, 201, .45); }
 .t-heat { color: #ff9b6b; border-color: rgba(255, 155, 107, .5); }
 
-/* On a light band the frame brings its own navy, and the view is cut down
-   to four rows at a time. */
-.ticker--solid .ticker-frame {
+/* On a light band the changelog sheds its frame and becomes an open
+   timeline: a rail down the left with a dot for every change, navy text,
+   and the tags in light tints. Its top and bottom still fade, so the rows
+   seem to come from and go into the page. The dot of the row under the
+   cursor fills green. */
+.ticker--open .ticker-frame {
   border: 0;
-  background: linear-gradient(160deg, #1d569a 0%, #164784 40%, #0d2748 100%);
-  box-shadow: var(--shadow-card), 0 1.5rem 3rem rgba(20, 40, 80, .18);
+  background: none;
+  box-shadow: none;
+  overflow: visible;
 }
-.ticker--solid .ticker-view { height: 13.5rem; }
-.ticker--solid .ticker-list { animation-duration: 26s; }
+.ticker--open .ticker-head {
+  padding: 0 0 .875rem;
+  border-bottom: 0;
+  color: var(--navy);
+}
+.ticker--open .ticker-head__r { color: var(--faint); }
+.ticker--open .ticker-view { height: 17rem; }
+.ticker--open .ticker-list { animation-duration: 26s; }
+
+/* the rail */
+.ticker--open .ticker-view::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: .3125rem;
+  inline-size: 2px;
+  background: var(--border);
+}
+.ticker--open .t-row {
+  position: relative;
+  grid-template-columns: 4.75rem minmax(0, 1fr) auto;
+  padding: .9375rem 0 .9375rem 1.75rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+.ticker--open .t-row:hover { background: none; }
+/* the dot on the rail */
+.ticker--open .t-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  inline-size: .75rem;
+  block-size: .75rem;
+  margin-top: -.375rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--green);
+  transition: background-color .3s var(--ease), transform .3s var(--ease);
+}
+.ticker--open .t-row:hover::before { background: var(--green); transform: scale(1.25); }
+.ticker--open .t-time { color: var(--faint); }
+.ticker--open .t-act { color: var(--navy); }
+.ticker--open .t-tag { border: 0; }
+.ticker--open .t-con  { color: var(--blue); background: var(--tint-blue); }
+.ticker--open .t-lau  { color: var(--green-ink); background: var(--tint-green); }
+.ticker--open .t-ins  { color: #1f7f55; background: #e2f4ea; }
+.ticker--open .t-des  { color: #7046b3; background: #efe8fa; }
+.ticker--open .t-fix  { color: #b9582a; background: #fcece3; }
 
 /* --------------------------------------------------------------------------
    10. ALWAYS MORE — There's always more to do
-   A split on white: the changelog panel on the left, and on the right the
+   A split on white: the changelog timeline on the left, and on the right the
    heading over an open list — hairline rows, each led by a green tick in a
    tinted disc — with the call underneath. On narrow screens the copy comes
-   first and the panel follows.
+   first and the timeline follows.
    -------------------------------------------------------------------------- */
 .more-split {
   display: grid;

@@ -57,8 +57,8 @@
 <!-- The stylesheet first; the font is preloaded so the headline paints in the
      right face; the script runs in the head on purpose — see app.js. -->
 <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612021549">
-<script src="app.js?v=202612021549"></script>
+<link rel="stylesheet" href="styles.css?v=202612021553">
+<script src="app.js?v=202612021553"></script>
 </head>
 <body>
 
@@ -68,6 +68,16 @@
     <symbol id="i-arrow" viewBox="0 0 24 24">
       <line x1="5" y1="12" x2="19" y2="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
       <polyline points="12 5 19 12 12 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- One mark per way to use the hours, drawn to the same recipe: a 24 box,
+         1.7 stroke, round joins, nothing filled. -->
+    <symbol id="i-support" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <polyline points="16.6 14.4 19.2 17 16.6 19.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-evolve" viewBox="0 0 24 24">
+      <polyline points="3.5 17.5 9.5 11.5 13.5 15.5 20.5 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="15.5 8 20.5 8 20.5 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
   </defs>
 </svg>
@@ -248,12 +258,12 @@
 
       <div class="uses reveal">
         <article class="use">
-          <span class="use-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="9" fill="#143c66"/><path d="M15 17h18M15 24h18M15 31h11" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="33" cy="31" r="3.4" fill="#80c34a"/></svg></span>
+          <span class="use-icon" aria-hidden="true"><svg><use href="#i-support"/></svg></span>
           <h3>Ongoing Website Support</h3>
           <p class="use-lead">The regular updates and improvements every business website needs — content changes, design tweaks, and fixes. Some you ask for, some we recommend.</p>
         </article>
         <article class="use use--evo" id="evolution">
-          <span class="use-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="9" fill="#80c34a"/><path d="M14 32 22 24 27 29 35 18" fill="none" stroke="#0a2c4d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.5 17.5H35.5V24.5" fill="none" stroke="#0a2c4d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="use-icon" aria-hidden="true"><svg><use href="#i-evolve"/></svg></span>
           <h3>Website Evolution</h3>
           <p class="use-lead">This is where we shine. Each month we take on something that really moves the needle — building a new page, or completely redoing your homepage, a subpage, or your navigation.</p>
         </article>

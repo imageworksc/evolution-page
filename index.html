@@ -57,8 +57,8 @@
 <!-- The stylesheet first; the font is preloaded so the headline paints in the
      right face; the script runs in the head on purpose — see app.js. -->
 <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612021611">
-<script src="app.js?v=202612021611"></script>
+<link rel="stylesheet" href="styles.css?v=202612021615">
+<script src="app.js?v=202612021615"></script>
 </head>
 <body>
 
@@ -147,32 +147,23 @@
         <p class="lead reveal">That's the reality of a living website, and it's exactly what most companies have no plan for.</p>
       </div>
 
-      <!-- Launch day, then a line that keeps climbing: each dot a month's
-           work, each chip what it was. Drawn in when it comes into view. -->
-      <div class="nd-art reveal">
-        <svg viewBox="0 0 480 430" role="img" aria-label="A rising line that starts at launch day and keeps climbing through new pages, fresh content, better navigation, sharper design, UX improvements and conversion optimization.">
-          <path class="nd-area" d="M40,370 C70,368 92,358 115,345 S160,320 185,300 S228,265 250,245 S290,210 310,190 S345,155 365,135 S398,102 415,85 L447,55 L447,430 L40,430 Z" fill="#e8f5d6" opacity=".7"/>
-          <path class="nd-line" pathLength="1" d="M40,370 C70,368 92,358 115,345 S160,320 185,300 S228,265 250,245 S290,210 310,190 S345,155 365,135 S398,102 415,85" fill="none" stroke="#143c66" stroke-width="4" stroke-linecap="round"/>
-          <g class="nd-head">
-            <path d="M415,85 L444,58" fill="none" stroke="#143c66" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
-            <path d="M437,48 L457,46 L453,66" fill="none" stroke="#143c66" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-          <circle class="nd-start" cx="40" cy="370" r="11" fill="#143c66"/>
-          <text x="58" y="410" class="nd-t nd-t--lead">Launch day</text>
-          <circle class="nd-dot" cx="115" cy="345" r="8" fill="#fff" stroke="#80c34a" stroke-width="4"/>
-          <circle class="nd-dot" cx="185" cy="300" r="8" fill="#fff" stroke="#80c34a" stroke-width="4"/>
-          <circle class="nd-dot" cx="250" cy="245" r="8" fill="#fff" stroke="#80c34a" stroke-width="4"/>
-          <circle class="nd-dot" cx="310" cy="190" r="8" fill="#fff" stroke="#80c34a" stroke-width="4"/>
-          <circle class="nd-dot" cx="365" cy="135" r="8" fill="#fff" stroke="#80c34a" stroke-width="4"/>
-          <circle class="nd-dot" cx="415" cy="85" r="8" fill="#fff" stroke="#80c34a" stroke-width="4"/>
-          <g class="nd-chip"><rect x="130" y="356" width="112" height="36" rx="18" fill="#fff" stroke="#c9d8ea" stroke-width="1.5"/><text x="186.0" y="379.5" text-anchor="middle" class="nd-t">New pages</text></g>
-          <g class="nd-chip"><rect x="200" y="310" width="146" height="36" rx="18" fill="#fff" stroke="#c9d8ea" stroke-width="1.5"/><text x="273.0" y="333.5" text-anchor="middle" class="nd-t">Fresh content</text></g>
-          <g class="nd-chip"><rect x="265" y="255" width="182" height="36" rx="18" fill="#fff" stroke="#c9d8ea" stroke-width="1.5"/><text x="356.0" y="278.5" text-anchor="middle" class="nd-t">Better navigation</text></g>
-          <g class="nd-chip"><rect x="140" y="144" width="156" height="36" rx="18" fill="#fff" stroke="#c9d8ea" stroke-width="1.5"/><text x="218.0" y="167.5" text-anchor="middle" class="nd-t">Sharper design</text></g>
-          <g class="nd-chip"><rect x="175" y="89" width="176" height="36" rx="18" fill="#fff" stroke="#c9d8ea" stroke-width="1.5"/><text x="263.0" y="112.5" text-anchor="middle" class="nd-t">UX improvements</text></g>
-          <g class="nd-chip"><rect x="171" y="36" width="230" height="36" rx="18" fill="#fff" stroke="#c9d8ea" stroke-width="1.5"/><text x="286.0" y="59.5" text-anchor="middle" class="nd-t">Conversion optimization</text></g>
-        </svg>
-      </div>
+      <!-- Launch day, then month after month: each row the work that month,
+           its bar a little longer than the last. Drawn in on first read. -->
+      <figure class="gr reveal" aria-label="After launch, the site keeps growing month by month: new pages, fresh content, better navigation, sharper design, UX improvements and conversion optimization.">
+        <div class="gr-head">
+          <span class="gr-eyebrow"><i class="gr-live" aria-hidden="true"></i>Your site, after launch</span>
+          <span class="gr-head__r">Month by month</span>
+        </div>
+        <ol class="gr-list" aria-hidden="true">
+            <li class="gr-row gr-row--launch"><span class="gr-when">Day one</span><span class="gr-what">Launch day</span><span class="gr-bar"><i></i></span></li>
+            <li class="gr-row"><span class="gr-when">Month 1</span><span class="gr-what">New pages</span><span class="gr-bar"><i></i></span></li>
+            <li class="gr-row"><span class="gr-when">Month 2</span><span class="gr-what">Fresh content</span><span class="gr-bar"><i></i></span></li>
+            <li class="gr-row"><span class="gr-when">Month 3</span><span class="gr-what">Better navigation</span><span class="gr-bar"><i></i></span></li>
+            <li class="gr-row"><span class="gr-when">Month 4</span><span class="gr-what">Sharper design</span><span class="gr-bar"><i></i></span></li>
+            <li class="gr-row"><span class="gr-when">Month 5</span><span class="gr-what">UX improvements</span><span class="gr-bar"><i></i></span></li>
+            <li class="gr-row"><span class="gr-when">Month 6</span><span class="gr-what">Conversion optimization</span><span class="gr-bar"><i></i></span></li>
+        </ol>
+      </figure>
     </div>
   </section>
 

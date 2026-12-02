@@ -695,122 +695,24 @@ a { color: inherit; }
 }
 
 /* --------------------------------------------------------------------------
-   9. NEVER DONE — copy beside the site, month by month
-   The copy on the left; on the right a white panel: launch day, then six
-   months, each row naming that month's work over a bar a little longer than
-   the one before. Launch is navy, the months blue, the last one green. The
-   first time it is read the bars draw in one after another.
+   9. NEVER DONE
+   The deep band is copy only: the heading on the left, its two paragraphs
+   on the right.
    -------------------------------------------------------------------------- */
-.nd-split {
+.nf-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: center;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  align-items: start;
 }
-.nd-copy {
+.nf-copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 1.125rem;
 }
 /* the green half of the heading always starts its own line */
-.nd-copy .sec-title em { display: block; }
-
-.gr {
-  width: 100%;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: var(--r);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-}
-.gr-head {
-  display: flex;
-  align-items: center;
-  gap: .625rem;
-  padding: .875rem 1.25rem;
-  border-bottom: 1px solid var(--border-soft);
-  background: var(--band-tint);
-  font-size: .6875rem;
-  font-weight: 800;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--navy);
-}
-.gr-eyebrow { display: inline-flex; align-items: center; gap: .625rem; }
-.gr-live {
-  inline-size: .5rem;
-  block-size: .5rem;
-  border-radius: 50%;
-  background: var(--green);
-  animation: live-pulse 2.4s ease-out infinite;
-}
-.gr-head__r {
-  margin-left: auto;
-  font-weight: 600;
-  letter-spacing: .04em;
-  text-transform: none;
-  color: var(--faint);
-}
-.gr-list { list-style: none; margin: 0; padding: .5rem 0; }
-.gr-row {
-  --w: 30%;
-  --fill: var(--blue);
-  display: grid;
-  grid-template-columns: 4.75rem minmax(0, 1fr);
-  align-items: baseline;
-  column-gap: 1rem;
-  row-gap: .5rem;
-  padding: .75rem 1.25rem;
-  transition: background-color .25s ease;
-}
-.gr-row + .gr-row { border-top: 1px solid var(--border-soft); }
-.gr-row:hover { background: var(--band-tint); }
-.gr-when {
-  font-size: .6875rem;
-  font-weight: 800;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--faint);
-}
-.gr-what { font-size: .9375rem; font-weight: 700; color: var(--navy); }
-.gr-bar {
-  grid-column: 2;
-  display: block;
-  height: .375rem;
-  background: var(--grey-soft);
-  border-radius: var(--r);
-  overflow: hidden;
-}
-.gr-bar i {
-  display: block;
-  width: var(--w);
-  height: 100%;
-  background: var(--fill);
-  border-radius: var(--r);
-  transform-origin: left center;
-}
-/* each month a little further than the last */
-.gr-row:nth-child(1) { --w: 18%; --fill: var(--navy); }
-.gr-row:nth-child(2) { --w: 30%; }
-.gr-row:nth-child(3) { --w: 42%; }
-.gr-row:nth-child(4) { --w: 55%; }
-.gr-row:nth-child(5) { --w: 68%; }
-.gr-row:nth-child(6) { --w: 82%; }
-.gr-row:nth-child(7) { --w: 100%; --fill: var(--green); }
-.gr-row--launch .gr-when { color: var(--navy); }
-.gr-row:last-child .gr-when { color: var(--green-ink); }
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-anim="on"] .gr .gr-bar i { transform: scaleX(0); }
-  [data-anim="on"] .gr.is-revealed .gr-bar i { animation: rule-draw .8s var(--ease) .35s forwards; }
-  [data-anim="on"] .gr.is-revealed .gr-row:nth-child(2) .gr-bar i { animation-delay: .5s; }
-  [data-anim="on"] .gr.is-revealed .gr-row:nth-child(3) .gr-bar i { animation-delay: .65s; }
-  [data-anim="on"] .gr.is-revealed .gr-row:nth-child(4) .gr-bar i { animation-delay: .8s; }
-  [data-anim="on"] .gr.is-revealed .gr-row:nth-child(5) .gr-bar i { animation-delay: .95s; }
-  [data-anim="on"] .gr.is-revealed .gr-row:nth-child(6) .gr-bar i { animation-delay: 1.1s; }
-  [data-anim="on"] .gr.is-revealed .gr-row:nth-child(7) .gr-bar i { animation-delay: 1.25s; }
-}
+.nf-split .sec-title em { display: block; }
 
 /* --------------------------------------------------------------------------
    10. ALWAYS MORE — There's always more to do
@@ -1325,8 +1227,7 @@ a { color: inherit; }
   .cw-hero { grid-template-columns: minmax(0, 1fr); }
   .mb { margin-inline: 0; }
 
-  .nd-split { grid-template-columns: minmax(0, 1fr); }
-  .gr { max-width: 30rem; }
+  .nf-split { grid-template-columns: minmax(0, 1fr); }
   .more-split { grid-template-columns: minmax(0, 1fr); }
   .more-split .ticker { order: 2; max-width: 34rem; }
 
@@ -1398,7 +1299,6 @@ a { color: inherit; }
   .mb-t:hover,
   .mc:hover,
   .use:hover { transform: none; }
-  .gr-live { animation: none; }
 }
 
 /* --------------------------------------------------------------------------

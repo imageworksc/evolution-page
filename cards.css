@@ -1,7 +1,7 @@
 /* ==========================================================================
    Plan card options — a review page, not part of the live landing page.
    Loaded after styles.css, so every token, the type and the buttons are the
-   IWC ones. Each option is scoped to its own section class (.o-ledger …).
+   IWC ones. Each option is scoped to its own section class (.o-ticket …).
    The rule for all of them: no glows, no gradients, no glass, no icon discs.
    Shape, type and the hours themselves do the work.
    ========================================================================== */
@@ -71,33 +71,18 @@
 }
 .c { position: relative; display: flex; flex-direction: column; }
 .c-top, .c-body { display: contents; }
-.c-tab { display: none; }
 .c-name { font-size: 1.375rem; }
-.c-num { display: flex; align-items: baseline; gap: .5rem; margin-top: .5rem; color: var(--navy); }
-.c-num b { font-size: 2.75rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
-.c-num span { font-size: .8125rem; font-weight: 600; color: var(--faint); }
 .c-copy { margin-top: 1rem; color: var(--muted); font-size: .9375rem; line-height: 1.65; }
 .c-foot { margin-top: auto; padding-top: 1.75rem; }
 .c-price { font-size: 1.0625rem; color: var(--muted); }
 .c-price strong { color: var(--navy); font-weight: 800; }
 .c .btn { margin-top: 1rem; }
 
-.btn--line { border-color: var(--navy); color: var(--navy); background: transparent; }
-.btn--line:hover { background: var(--navy); color: #fff; }
-
 /* the ticket's Momentum card goes navy */
 .o-ticket .c.c--hero { background: var(--navy); }
 .o-ticket .c--hero :is(.c-name, .c-price strong) { color: #fff; }
 .o-ticket .c--hero :is(.c-copy, .c-price) { color: rgba(226, 238, 252, .72); }
 .o-ticket .c--hero .c-hours { color: var(--green); }
-
-.c-tab {
-  font-size: .6875rem;
-  font-weight: 800;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--faint);
-}
 
 /* ==========================================================================
    1. TICKET STUB
@@ -147,178 +132,6 @@
 .c-list { display: grid; gap: .625rem; margin: 1.5rem 0 2rem; }
 .o-ticket .c-foot { padding: 1.5rem 2rem 2rem; }
 .o-ticket .c .btn { inline-size: 100%; margin-top: 1rem; }
-
-/* ==========================================================================
-   2. COLOUR GLOW — soft corners, a wash of brand colour, a white pill
-   ========================================================================== */
-.o-glow .cs {
-  gap: 1.25rem;
-  padding: 1.25rem;
-  background: var(--band-tint);
-  border-radius: 1rem;
-}
-.o-glow .c {
-  min-block-size: 30rem;
-  padding: 2.75rem 2.5rem 2.5rem;
-  border-radius: .75rem;
-  overflow: hidden;
-  color: #fff;
-  transition: transform .45s var(--ease), box-shadow .45s var(--ease);
-}
-.o-glow .c:hover { transform: translateY(-.375rem); box-shadow: 0 1.5rem 3rem rgba(20, 60, 102, .25); }
-/* each card: a deep corner top-left, a brighter wash through the middle and
-   a pale light low on the right, like the reference */
-.o-glow .c--starter {
-  background:
-    radial-gradient(60% 45% at 85% 95%, rgba(200, 225, 250, .85), transparent 70%),
-    radial-gradient(90% 70% at 100% 30%, #3d8ad6 0%, transparent 70%),
-    linear-gradient(160deg, #143c66 0%, #1a5a9e 55%, #2f7cc8 100%);
-}
-.o-glow .c--growth {
-  background:
-    radial-gradient(60% 45% at 85% 95%, rgba(214, 240, 190, .9), transparent 70%),
-    radial-gradient(80% 65% at 95% 60%, #6fb84a 0%, transparent 70%),
-    linear-gradient(160deg, #143c66 0%, #1266b5 60%, #3f8fc0 100%);
-}
-.o-glow .c--momentum {
-  background:
-    radial-gradient(60% 45% at 85% 95%, rgba(236, 247, 200, .95), transparent 70%),
-    radial-gradient(85% 70% at 100% 55%, #80c34a 0%, transparent 70%),
-    linear-gradient(160deg, #0f2f52 0%, #143c66 40%, #2f7a5a 80%, #80c34a 100%);
-}
-.o-glow .c-name { color: #fff; font-size: 2.5rem; font-weight: 700; letter-spacing: -.02em; }
-.o-glow .c-num { color: #fff; margin-top: .75rem; }
-.o-glow .c-num b { font-size: 1.25rem; font-weight: 700; }
-.o-glow .c-num span { color: rgba(255, 255, 255, .8); font-size: 1rem; font-weight: 500; }
-.o-glow .c-copy { color: rgba(255, 255, 255, .92); font-size: 1.1875rem; line-height: 1.5; }
-.o-glow .c-price { color: rgba(255, 255, 255, .85); }
-.o-glow .c-price strong { color: #fff; }
-.btn--pill {
-  inline-size: 100%;
-  height: 3.75rem;
-  border-radius: .375rem;
-  background: #fff;
-  color: var(--navy);
-  font-weight: 600;
-}
-.btn--pill:hover { background: var(--navy); color: #fff; box-shadow: 0 .75rem 1.5rem rgba(10, 30, 60, .3); }
-.o-glow .c .btn { margin-top: 1.25rem; }
-@media (max-width: 900px) {
-  .o-glow .cs { padding: .75rem; border-radius: .875rem; }
-  .o-glow .c { min-block-size: 26rem; padding: 2.25rem 1.75rem 1.75rem; }
-  .o-glow .c-name { font-size: 2rem; }
-}
-
-/* ==========================================================================
-   3. TABBED PLANS — a tab cut into the top corner, centred, a checklist
-   The card's fill is a ::before masked to the tabbed outline: the left part
-   runs to the top, the right part steps down by --h, an S-curve between.
-   ========================================================================== */
-.o-ref .cs {
-  gap: 1.25rem;
-  padding: 1.5rem;
-  border-radius: 1rem;
-  background:
-    radial-gradient(60% 80% at 100% 100%, rgba(128, 195, 74, .22), transparent 70%),
-    radial-gradient(60% 80% at 0% 0%, rgba(18, 102, 181, .12), transparent 70%),
-    var(--band-tint);
-  align-items: stretch;
-}
-.r {
-  --w: 8.5rem;  /* tab width */
-  --h: 3.25rem; /* tab height */
-  --q: .75rem;  /* curve radius */
-  --fill: rgba(255, 255, 255, .78);
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 4.25rem 2rem 2.25rem;
-}
-.r::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: .75rem;
-  background: var(--fill);
-  -webkit-mask:
-    linear-gradient(#000 0 0) left top / calc(100% - var(--w) - var(--q)) 100% no-repeat,
-    linear-gradient(#000 0 0) right var(--w) bottom 0 / var(--q) calc(100% - var(--q)) no-repeat,
-    radial-gradient(circle var(--q) at 0 100%, #000 98%, transparent 100%) right var(--w) top 0 / var(--q) var(--q) no-repeat,
-    linear-gradient(#000 0 0) right var(--q) bottom 0 / calc(var(--w) - var(--q)) calc(100% - var(--h)) no-repeat,
-    linear-gradient(#000 0 0) right 0 bottom 0 / var(--q) calc(100% - var(--h) - var(--q)) no-repeat,
-    radial-gradient(circle var(--q) at 0 100%, #000 98%, transparent 100%) right 0 top var(--h) / var(--q) var(--q) no-repeat,
-    radial-gradient(circle var(--q) at 100% 0, transparent 98%, #000 100%) right calc(var(--w) - var(--q)) top calc(var(--h) - var(--q)) / var(--q) var(--q) no-repeat;
-          mask:
-    linear-gradient(#000 0 0) left top / calc(100% - var(--w) - var(--q)) 100% no-repeat,
-    linear-gradient(#000 0 0) right var(--w) bottom 0 / var(--q) calc(100% - var(--q)) no-repeat,
-    radial-gradient(circle var(--q) at 0 100%, #000 98%, transparent 100%) right var(--w) top 0 / var(--q) var(--q) no-repeat,
-    linear-gradient(#000 0 0) right var(--q) bottom 0 / calc(var(--w) - var(--q)) calc(100% - var(--h)) no-repeat,
-    linear-gradient(#000 0 0) right 0 bottom 0 / var(--q) calc(100% - var(--h) - var(--q)) no-repeat,
-    radial-gradient(circle var(--q) at 0 100%, #000 98%, transparent 100%) right 0 top var(--h) / var(--q) var(--q) no-repeat,
-    radial-gradient(circle var(--q) at 100% 0, transparent 98%, #000 100%) right calc(var(--w) - var(--q)) top calc(var(--h) - var(--q)) / var(--q) var(--q) no-repeat;
-}
-.r-tab {
-  position: absolute;
-  top: 0;
-  right: 0;
-  inline-size: var(--w);
-  block-size: var(--h);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .5rem;
-  font-size: .8125rem;
-  font-weight: 600;
-  color: var(--navy);
-}
-.r-tab i { inline-size: .4375rem; block-size: .4375rem; border-radius: 50%; background: var(--blue); }
-.r-name { font-size: 1.625rem; font-weight: 700; }
-.r-fig { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; text-align: left; }
-.r-fig b { font-size: 4.25rem; font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--navy); }
-.r-fig span { font-size: .875rem; line-height: 1.5; color: var(--muted); white-space: nowrap; }
-.r-fig em { font-style: normal; }
-.r-fig strong { color: var(--navy); font-weight: 700; }
-.r-copy { margin-top: 1.25rem; min-block-size: 6.25rem; max-width: 32ch; font-size: .9375rem; color: var(--muted); }
-.r-list {
-  align-self: stretch;
-  display: grid;
-  gap: .875rem;
-  margin-top: 1.75rem;
-  padding-top: 1.75rem;
-  border-top: 2px dotted var(--border);
-  text-align: left;
-}
-.r .btn { margin-top: auto; }
-.r-list { margin-bottom: 2.25rem; }
-.btn--soft { background: #fff; border-color: var(--border); color: var(--navy); border-radius: .375rem; }
-.btn--soft:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
-.btn--white { background: #fff; border-color: #fff; color: var(--navy); border-radius: .375rem; }
-.btn--white:hover { background: var(--green); border-color: var(--green); color: #fff; }
-
-/* Momentum: navy, inside a hatched green frame that also fills the tab */
-.r--hero {
-  --fill: var(--navy);
-  border-radius: .875rem;
-  background: repeating-linear-gradient(-45deg, rgba(92, 154, 46, .55) 0 1px, rgba(238, 246, 230, .9) 1px 7px);
-  box-shadow: inset 0 0 0 1px rgba(92, 154, 46, .35);
-}
-.r--hero::before { inset: .375rem; border-radius: .625rem; }
-.r--hero .r-tab { top: .375rem; right: .375rem; color: var(--green-ink); font-weight: 800; }
-.r--hero .r-tab i { background: var(--navy); }
-.r--hero .r-name, .r--hero .r-fig b, .r--hero .r-f { color: #fff; }
-.r--hero .r-fig b { color: var(--green); }
-.r--hero .r-fig span, .r--hero .r-copy { color: rgba(226, 238, 252, .75); }
-.r--hero .r-fig strong { color: #fff; }
-.r--hero .r-list { border-top-color: rgba(255, 255, 255, .22); }
-.r--growth { --fill: #fff; }
-@media (max-width: 900px) {
-  .o-ref .cs { padding: .75rem; }
-  .r { padding-inline: 1.5rem; }
-}
 
 /* ==========================================================================
    4. LIFTED CENTRE — white cards on the IWC blue band
@@ -442,14 +255,14 @@
 /* ==========================================================================
    CHECKS — the IWC tick: a tinted green disc, the tick centred in it
    ========================================================================== */
-.r-f, .d-list li, .f-list li, .c-list li {
+.d-list li, .f-list li, .c-list li {
   position: relative;
   padding-left: 2.25rem;
   font-size: .9375rem;
   line-height: 1.5;
   color: var(--navy);
 }
-.r-f::before, .d-list li::before, .f-list li::before, .c-list li::before {
+.d-list li::before, .f-list li::before, .c-list li::before {
   content: "";
   position: absolute;
   left: 0;
@@ -459,18 +272,15 @@
   border-radius: 50%;
   background: var(--tint-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8' fill='none' stroke='%235c9a2e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 1.125rem no-repeat;
 }
-.r-f--no { color: var(--faint); }
-.r-f--no::before { background: var(--grey-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.5 8.5l7 7M15.5 8.5l-7 7' fill='none' stroke='%237d8ea1' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / 1.125rem no-repeat; }
 /* on the navy cards the disc darkens and the tick goes bright green */
-.r--hero .r-f::before,
 .o-ticket .c--hero .c-list li::before {
   background: rgba(128, 195, 74, .18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8' fill='none' stroke='%2380c34a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 1.125rem no-repeat;
 }
-.r--hero .r-f, .o-ticket .c--hero .c-list li { color: #fff; }
+.o-ticket .c--hero .c-list li { color: #fff; }
 .f-list li { color: var(--muted); }
 
 /* ==========================================================================
-   MOTION — the extra movement on the three kept options
+   MOTION — the extra movement on the kept options
    ========================================================================== */
 /* ticket: the perforation is drawn as dashes that run along on hover */
 .o-ticket .c-foot {
@@ -481,28 +291,6 @@
 .o-ticket .c:hover .c-foot { animation: perf 1s linear infinite; }
 @keyframes perf { to { background-position: .75rem 0; } }
 
-/* glow: the wash is a layer bigger than the card that drifts slowly */
-.o-glow .c { isolation: isolate; }
-.c-wash {
-  position: absolute;
-  inset: -30%;
-  z-index: -1;
-  background: inherit;
-  animation: wash-drift 12s ease-in-out infinite alternate;
-}
-@keyframes wash-drift { to { transform: translate(-10%, 8%) rotate(10deg) scale(1.05); } }
-.o-glow .c--growth .c-wash { animation-duration: 10s; animation-delay: -4s; }
-.o-glow .c--hero .c-wash { animation-duration: 9s; animation-delay: -2s; }
-
-/* tabbed: the hatched frame runs, and the cards lift */
-.r--hero {
-  background: linear-gradient(-45deg, rgba(92, 154, 46, .6) 0 7%, rgba(238, 246, 230, .95) 7% 50%, rgba(92, 154, 46, .6) 50% 57%, rgba(238, 246, 230, .95) 57%) 0 0 / .625rem .625rem;
-  animation: hatch 1.6s linear infinite;
-}
-@keyframes hatch { to { background-position: .625rem 0; } }
-.r { transition: transform .45s var(--ease); }
-.r:hover { transform: translateY(-.375rem); }
-
 /* entrance: each option's cards rise in, one after another */
 @keyframes rise { from { opacity: 0; transform: translateY(2.5rem); } }
 @keyframes pop { from { opacity: 0; transform: scale(.3); } }
@@ -510,15 +298,14 @@
 .cards-anim .opt.is-in .cs > * { animation: rise .9s var(--ease) backwards; }
 .cards-anim .opt.is-in .cs > :nth-child(2) { animation-delay: .12s; }
 .cards-anim .opt.is-in .cs > :nth-child(3) { animation-delay: .24s; }
-.cards-anim .opt.is-in .r-f::before,
 .cards-anim .opt.is-in .d-list li::before,
 .cards-anim .opt.is-in .f-list li::before { animation: pop .45s var(--ease) backwards; animation-delay: calc(.5s + var(--i, 0) * .07s); }
-.r-f:nth-child(2), .d-list li:nth-child(2), .f-list li:nth-child(2) { --i: 1; }
-.r-f:nth-child(3), .d-list li:nth-child(3), .f-list li:nth-child(3) { --i: 2; }
-.r-f:nth-child(4), .d-list li:nth-child(4), .f-list li:nth-child(4) { --i: 3; }
-.r-f:nth-child(5), .d-list li:nth-child(5), .f-list li:nth-child(5) { --i: 4; }
-.r-f:nth-child(6), .d-list li:nth-child(6), .f-list li:nth-child(6) { --i: 5; }
-.r-f:nth-child(7), .d-list li:nth-child(7), .f-list li:nth-child(7) { --i: 6; }
+.d-list li:nth-child(2), .f-list li:nth-child(2) { --i: 1; }
+.d-list li:nth-child(3), .f-list li:nth-child(3) { --i: 2; }
+.d-list li:nth-child(4), .f-list li:nth-child(4) { --i: 3; }
+.d-list li:nth-child(5), .f-list li:nth-child(5) { --i: 4; }
+.d-list li:nth-child(6), .f-list li:nth-child(6) { --i: 5; }
+.d-list li:nth-child(7), .f-list li:nth-child(7) { --i: 6; }
 /* Momentum in the lifted option stands taller and floats once it is in */
 @keyframes float { 50% { transform: translateY(-.625rem); } }
 .o-dash .d--hero { animation: float 5s ease-in-out infinite; }
@@ -533,9 +320,8 @@
   .cp-top__in { flex-direction: column; align-items: flex-start; }
   .cp-nav { justify-content: flex-start; }
   .cs { grid-template-columns: minmax(0, 1fr); max-width: 30rem; }
-  .o-glow .cs, .o-ref .cs { max-width: 32rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
-  .o-ticket .c:hover, .r:hover, .d:hover, .f:hover, .o-glow .c:hover { transform: none; }
+  .o-ticket .c:hover, .d:hover, .f:hover { transform: none; }
 }

@@ -87,10 +87,9 @@
 
 /* the ticket's Momentum card goes navy */
 .o-ticket .c.c--hero { background: var(--navy); }
-.o-ticket .c--hero :is(.c-name, .c-num, .c-price strong) { color: #fff; }
-.o-ticket .c--hero .c-num b { color: var(--green); }
-.o-ticket .c--hero :is(.c-copy, .c-price, .c-num span) { color: rgba(226, 238, 252, .72); }
-.o-ticket .c--hero .c-tab { color: var(--green); }
+.o-ticket .c--hero :is(.c-name, .c-price strong) { color: #fff; }
+.o-ticket .c--hero :is(.c-copy, .c-price) { color: rgba(226, 238, 252, .72); }
+.o-ticket .c--hero .c-hours { color: var(--green); }
 
 .c-tab {
   font-size: .6875rem;
@@ -111,7 +110,6 @@
   transition: transform .35s var(--ease), box-shadow .35s var(--ease);
 }
 .o-ticket .c:hover { transform: translateY(-.375rem); box-shadow: 0 1.25rem 2.5rem rgba(20, 40, 80, .12); }
-.o-ticket .c-tab { display: block; order: -2; margin-bottom: 1rem; }
 .o-ticket .c-body { display: flex; flex-direction: column; flex: 1; }
 .o-ticket .c-copy { margin-bottom: 1.75rem; }
 /* the stub: a dashed tear line with a bite out of each side */
@@ -135,28 +133,20 @@
 .o-ticket .c .btn { margin-top: .875rem; }
 .o-ticket .c--hero .c-foot { border-top-color: rgba(255, 255, 255, .2); }
 
-/* ticket, refined: a header row, the hours set big, what the plan covers,
-   and a full-width call on the stub */
+/* ticket, refined: the plan name leads, the hours a quiet line under it,
+   what the plan covers, and a full-width call on the stub */
 .o-ticket .cs { gap: 1.75rem; }
 .o-ticket .c { padding: 1.75rem 2rem 0; border-radius: .625rem; }
 .o-ticket .c:hover { transform: translateY(-.5rem) rotate(-.6deg); }
-.o-ticket .c-tab {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 1.5rem;
-  padding-bottom: .875rem;
-  border-bottom: 1px solid var(--border-soft);
-}
-.o-ticket .c-tab em { font-style: normal; font-weight: 600; letter-spacing: .08em; }
-.o-ticket .c-name { font-size: 1.5rem; }
-.o-ticket .c-num { margin-top: .75rem; }
-.o-ticket .c-num b { font-size: 3.75rem; letter-spacing: -.045em; }
+.o-ticket .c { padding-top: 2.25rem; }
+.o-ticket .c-name { font-size: 2.25rem; }
+.c-hours { margin-top: .375rem; font-size: 1rem; font-weight: 600; color: var(--green-ink); }
+.o-ticket .c-price { font-size: 1rem; }
+.o-ticket .c-price strong { font-weight: 700; }
 .o-ticket .c-copy { margin-bottom: 0; }
 .c-list { display: grid; gap: .625rem; margin: 1.5rem 0 2rem; }
 .o-ticket .c-foot { padding: 1.5rem 2rem 2rem; }
 .o-ticket .c .btn { inline-size: 100%; margin-top: 1rem; }
-.o-ticket .c--hero .c-tab { border-bottom-color: rgba(255, 255, 255, .14); }
-.o-ticket .c--hero .c-tab em { color: rgba(226, 238, 252, .6); }
 
 /* ==========================================================================
    2. COLOUR GLOW — soft corners, a wash of brand colour, a white pill
@@ -394,12 +384,11 @@
 .d--hero .d-name { padding-top: 2.5rem; }
 
 /* ==========================================================================
-   5. GRID FLARE — a colour block with a drifting grid and a light flare
+   5. GRID BLOCK — a flat colour block with a faint drifting grid
    ========================================================================== */
 .o-flare .cs { gap: 1.5rem; }
 .f {
   --c1: var(--blue);
-  --c2: #5b9be0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -409,22 +398,22 @@
   transition: transform .45s var(--ease), box-shadow .45s var(--ease);
 }
 .f:hover { transform: translateY(-.5rem); box-shadow: 0 2rem 3.5rem rgba(20, 60, 102, .2), 0 0 0 1px var(--border-soft); }
-.f--growth { --c1: var(--navy); --c2: var(--blue); }
-.f--momentum { --c1: var(--green-ink); --c2: #72b83f; }
+.f--growth { --c1: var(--navy); }
+.f--momentum { --c1: var(--green-ink); }
 .f-top {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: 2.25rem 2rem 1.75rem;
-  background: linear-gradient(180deg, var(--c1) 0%, var(--c2) 62%, #fff 100%);
+  padding: 2.25rem 2rem 2rem;
+  background: var(--c1);
 }
 .f-grid {
   position: absolute;
   inset: -20% -15% 15%;
   z-index: -1;
   background-image:
-    linear-gradient(rgba(255, 255, 255, .22) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, .22) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, .14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .14) 1px, transparent 1px);
   background-size: 2.5rem 2.5rem;
   transform: perspective(26rem) rotateX(48deg);
   transform-origin: 50% 0;
@@ -433,27 +422,14 @@
   animation: f-grid 5s linear infinite;
 }
 @keyframes f-grid { to { background-position: 0 2.5rem; } }
-.f-flare {
-  position: absolute;
-  top: -5rem;
-  right: -4rem;
-  inline-size: 15rem;
-  block-size: 15rem;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, .8), rgba(255, 255, 255, 0) 65%);
-  animation: f-flare 6s ease-in-out infinite alternate;
-}
-@keyframes f-flare { to { transform: translate(-3rem, 2rem) scale(1.2); opacity: .65; } }
-.f-name { color: #fff; font-size: 2.25rem; font-weight: 700; }
-.f-fig { display: flex; align-items: baseline; gap: .5rem; margin-top: .5rem; color: #fff; }
-.f-fig b { font-size: 3.75rem; font-weight: 800; line-height: 1; letter-spacing: -.04em; }
-.f-fig span { font-size: .9375rem; color: rgba(255, 255, 255, .88); }
-.f-price { margin-top: .25rem; color: rgba(255, 255, 255, .88); font-size: .9375rem; }
-.f-price strong { color: #fff; }
+.f-name { color: #fff; font-size: 2.5rem; font-weight: 800; }
+.f-hours { margin-top: .375rem; font-size: 1.0625rem; font-weight: 600; color: #fff; }
+.f-foot { margin-top: auto; padding: 0 2rem 2rem; }
+.f-price { font-size: 1rem; color: var(--muted); }
+.f-price strong { font-weight: 700; color: var(--navy); }
 .f-btn {
   inline-size: 100%;
-  margin-top: 1.75rem;
+  margin-top: 1rem;
   border-radius: .375rem;
   background: var(--c1);
   border-color: var(--c1);
@@ -504,8 +480,6 @@
 .o-ticket .c--hero .c-foot { background-image: linear-gradient(90deg, rgba(255, 255, 255, .28) 55%, transparent 0); }
 .o-ticket .c:hover .c-foot { animation: perf 1s linear infinite; }
 @keyframes perf { to { background-position: .75rem 0; } }
-.o-ticket .c-num b { display: inline-block; transition: transform .45s var(--ease); }
-.o-ticket .c:hover .c-num b { transform: scale(1.15) rotate(-4deg); }
 
 /* glow: the wash is a layer bigger than the card that drifts slowly */
 .o-glow .c { isolation: isolate; }

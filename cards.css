@@ -131,7 +131,7 @@
 .o-ticket .c .btn { inline-size: 100%; margin-top: 1rem; }
 
 /* ==========================================================================
-   4. LIFTED CENTRE — white cards on the IWC blue band
+   2. LIFTED CENTRE — white cards on the IWC blue band
    ========================================================================== */
 .o-dash .cs { align-items: stretch; gap: 1.75rem; }
 /* the deep band turns its tokens white; inside the white cards they go back */
@@ -196,7 +196,7 @@
 .d--hero::before { background: linear-gradient(90deg, #cfe8b8, #d3e3f5, #cfe8b8); background-size: 200% 100%; }
 
 /* ==========================================================================
-   5. GRID BLOCK — a flat colour block with a faint drifting grid
+   3. GRID BLOCK — a flat colour block with a faint drifting grid
    ========================================================================== */
 .o-flare .cs { gap: 1.5rem; }
 .f {
